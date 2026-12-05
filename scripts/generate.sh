@@ -68,10 +68,15 @@ else
   BIN_DIR="$ROOT/prima-bin"
   mkdir -p "$BIN_DIR"
   PRIMA_BIN="$BIN_DIR/prima"
-  echo "downloading $ASSET ..."
-  curl -fsSL -o "$PRIMA_BIN.tmp" "https://github.com/$REPO/releases/download/${VERSION}/${ASSET}"
-  chmod +x "$PRIMA_BIN.tmp"
-  mv -f "$PRIMA_BIN.tmp" "$PRIMA_BIN"
+  if [[ -x "$PRIMA_BIN" && "$(cat "$PRIMA_BIN.version" 2>/dev/null || true)" == "$VERSION" ]]; then
+    echo "using cached $VERSION binary"
+  else
+    echo "downloading $ASSET ..."
+    curl -fsSL -o "$PRIMA_BIN.tmp" "https://github.com/$REPO/releases/download/${VERSION}/${ASSET}"
+    chmod +x "$PRIMA_BIN.tmp"
+    mv -f "$PRIMA_BIN.tmp" "$PRIMA_BIN"
+    printf '%s\n' "$VERSION" > "$PRIMA_BIN.version"
+  fi
 fi
 echo "using prima binary: $PRIMA_BIN"
 

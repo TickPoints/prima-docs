@@ -7,7 +7,8 @@ Input is the concatenated Markdown that `prima doc --stdlib` prints: one
 
 * splits the stream on module headers (fence-aware, so a `# Module` line inside a
   fenced block never starts a new section);
-* writes one page per module to `<docs-dir>/<slug>.md` with YAML frontmatter
+* writes one page per module to `<docs-dir>/<slug>.md` (classes go to
+  `<classes-dir>/<slug>.md`) with YAML frontmatter
   (`title`, `description`, `editUrl` pointing at the `.pra` source in
   prima-language) and the module header removed (Starlight renders the title);
 * removes stale `*.md` pages left over from modules that no longer exist;

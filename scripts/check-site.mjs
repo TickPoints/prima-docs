@@ -190,14 +190,6 @@ for (const file of htmlFiles) {
  * Token contrast (WCAG 2.2 AA)
  * ------------------------------------------------------------------------ */
 const css = readFileSync(join(ROOT, 'src/styles/custom.css'), 'utf8');
-const block = (selector) => {
-	const start = css.indexOf(selector);
-	if (start === -1) return {};
-	const body = css.slice(css.indexOf('{', start) + 1, css.indexOf('}', css.indexOf('{', start)));
-	return Object.fromEntries(
-		[...body.matchAll(/--[a-z0-9-]+:\s*(#[0-9a-fA-F]{6})/g)].map(([, hex]) => [hex, true]),
-	);
-};
 const tokens = (selector) => {
 	const start = css.indexOf(selector);
 	if (start === -1) return null;
