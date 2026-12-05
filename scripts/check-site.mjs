@@ -238,6 +238,51 @@ for (const [label, palette, fg, bg, minimum] of pairs) {
 }
 
 /* ---------------------------------------------------------------------------
+ * Theme tokens must be unlayered
+ * ---------------------------------------------------------------------------
+ * Starlight bundles its own token defaults after customCss, inside
+ * `@layer starlight.base`. A custom override wrapped in any layer therefore
+ * loses to the default (e.g. Starlight's blue accent instead of the brand
+ * violet). Unlayered declarations always win over layered ones.
+ * ------------------------------------------------------------------------ */
+const customCss = readFileSync(join(ROOT, 'src/styles/custom.css'), 'utf8');
+
+const isLayered = (css, index) => {
+	const stack = [];
+	let boundary = 0;
+	for (let i = 0; i < index; i += 1) {
+		const ch = css[i];
+		if (ch === '{') {
+			stack.push(/@layer\s+[^{}]*$/.test(css.slice(boundary, i)));
+			boundary = i + 1;
+		} else if (ch === '}') {
+			stack.pop();
+			boundary = i + 1;
+		} else if (ch === ';') {
+			boundary = i + 1;
+		}
+	}
+	return stack.some(Boolean);
+};
+
+const tokenIndex = customCss.indexOf('--prima-violet:');
+if (tokenIndex === -1) {
+	fail('theme: --prima-violet missing from custom.css');
+} else if (isLayered(customCss, tokenIndex)) {
+	fail('theme: palette tokens are inside an @layer, so Starlight defaults would win');
+}
+
+for (const file of readdirSync(join(DIST, '_astro')).filter((name) => name.endsWith('.css'))) {
+	const built = readFileSync(join(DIST, '_astro', file), 'utf8');
+	for (const marker of ['--prima-violet:#', '--sl-color-accent:#8b7bff']) {
+		const index = built.indexOf(marker);
+		if (index !== -1 && isLayered(built, index)) {
+			fail(`theme: ${file} ships ${marker} inside an @layer (defaults would win)`);
+		}
+	}
+}
+
+/* ---------------------------------------------------------------------------
  * Report
  * ------------------------------------------------------------------------ */
 if (errors.length > 0) {

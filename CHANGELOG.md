@@ -45,3 +45,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Intermittent deploy failures (`No artifacts named "github-pages"`) caused by the artifact API
   not yet exposing an artifact uploaded seconds earlier in the same job.
 - Landing page advertising a stale module list and a version stamp it never rendered.
+- Palette tokens were declared inside Starlight's `@layer starlight.base`, so Starlight's
+  default blue accent and grey surfaces won instead of the brand violet; the token blocks are
+  now unlayered and `check-site.mjs` fails if that regresses.

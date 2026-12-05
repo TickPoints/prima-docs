@@ -14,10 +14,11 @@
      light links #4b3ac0 on #fbfaff ....  6.6:1
    ========================================================================== */
 
-@layer starlight.base {
-	:root {
-		/* Brand */
-		--prima-violet: #8b7bff;
+/* Unlayered on purpose: declarations inside one of Starlight's cascade layers
+   would lose to Starlight's own defaults, which are bundled *after* customCss. */
+:root {
+	/* Brand */
+	--prima-violet: #8b7bff;
 		--prima-deep: #3b2c8f;
 		--prima-glow: rgb(139 123 255 / 0.16);
 		--prima-hairline: rgb(139 123 255 / 0.22);
@@ -87,7 +88,6 @@
 		--sl-color-hairline-light: #ded8ef;
 		--sl-color-hairline-shade: #f1edfb;
 		--sl-color-backdrop-overlay: hsl(255 20% 40% / 0.55);
-	}
 }
 
 /* ---------------------------------------------------------------------------
