@@ -26,7 +26,11 @@ TARGET="${TARGET:-x86_64-unknown-linux-gnu}"
 MODULES_PATH="${MODULES_PATH:-crates/prima-stdlib/src/modules}"
 SOURCES_DIR="${SOURCES_DIR:-}"
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib.sh
+source "$SCRIPTS_DIR/lib.sh"
+
+ROOT="$(cd "$SCRIPTS_DIR/.." && pwd)"
 DOCS_DIR="$ROOT/src/content/docs/stdlib"
 CLASSES_DIR="$ROOT/src/content/docs/classes"
 DATA_DIR="$ROOT/src/data"
@@ -58,8 +62,8 @@ while [[ $# -gt 0 ]]; do
 done
 
 if [[ -z "$VERSION" ]]; then
-  VERSION="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" \
-    | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')"
+  VERSION="$(latest_release_tag "$REPO")"
+  echo "latest release of $REPO is $VERSION"
 fi
 
 # Resolve the prima binary (download from the release unless --binary was given).

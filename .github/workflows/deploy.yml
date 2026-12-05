@@ -39,6 +39,10 @@ permissions:
   pages: write
   id-token: write
 
+env:
+  # Authenticates the release lookup fallback; also raises the API rate limit.
+  GITHUB_TOKEN: ${{ github.token }}
+
 concurrency:
   group: pages
   cancel-in-progress: false

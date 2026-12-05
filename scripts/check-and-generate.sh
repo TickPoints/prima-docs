@@ -12,14 +12,17 @@
 set -euo pipefail
 
 REPO="${REPO:-TickPoints/prima-language}"
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=lib.sh
+source "$SCRIPTS_DIR/lib.sh"
+
+ROOT="$(cd "$SCRIPTS_DIR/.." && pwd)"
 MANIFEST="$ROOT/src/data/stdlib.json"
 
 CURRENT="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$MANIFEST")"
 
 echo "resolving latest release of $REPO ..."
-LATEST="$(curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" \
-  | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')"
+LATEST="$(latest_release_tag "$REPO")"
 
 if [[ "$LATEST" == "$CURRENT" ]]; then
   echo "up-to-date (latest release $LATEST == stored $CURRENT); nothing to regenerate"
