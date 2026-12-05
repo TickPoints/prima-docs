@@ -1,5 +1,7 @@
-/book/
-/target/
+node_modules/
+dist/
+.astro/
 prima-bin/
+/target/
 *.log
 .DS_Store

@@ -1,0 +1,74 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import manifest from '../data/stdlib.json';
+
+const { version, specVersion, repo } = manifest;
+const moduleCount = manifest.modules.length;
+const classCount = manifest.classes.length;
+const specBase = `https://github.com/${repo}/blob/${version}/docs`;
+---
+
+<Default />
+<div class="prima-footer">
+	<p class="meta">
+		<span>Generated from <strong>prima {version}</strong></span>
+		<span>{moduleCount} modules</span>
+		<span>{classCount} classes</span>
+		{specVersion && <span>spec {specVersion}</span>}
+	</p>
+	<nav>
+		<a href={`https://github.com/${repo}`}>Language repository</a>
+		<a href={`${specBase}/SPECIFICATIONS-zh_CN.md`}>Spec 中文</a>
+		<a href={`${specBase}/SPECIFICATIONS-en_US.md`}>Spec English</a>
+		<a href={`https://github.com/${repo}/blob/${version}/CHANGELOG.md`}>Changelog</a>
+	</nav>
+</div>
+
+<style>
+	.prima-footer {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 2rem;
+		align-items: baseline;
+		justify-content: space-between;
+		margin-top: 1.5rem;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		margin: 0;
+		font-family: var(--sl-font-mono);
+		font-size: var(--sl-text-xs);
+	}
+
+	.meta span + span::before {
+		content: '·';
+		margin-inline: 0.55rem;
+		color: var(--sl-color-gray-4);
+	}
+
+	.meta strong {
+		color: var(--sl-color-gray-1);
+		font-weight: 600;
+	}
+
+	nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+	}
+
+	nav a {
+		color: var(--sl-color-gray-3);
+		text-decoration: none;
+	}
+
+	nav a:hover {
+		color: var(--sl-color-text-accent);
+		text-decoration: underline;
+		text-underline-offset: 0.2em;
+	}
+</style>

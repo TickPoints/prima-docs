@@ -1,0 +1,95 @@
+---
+title: Prima Standard Library
+description: Reference for the Prima standard library — importable modules and builtin value classes, generated from the toolchain itself.
+template: splash
+hero:
+  title: Prima Standard Library
+  tagline: The complete reference for the Prima stdlib — generated from the toolchain itself. Exact by default, explicit where it counts.
+  image:
+    alt: Prima
+    file: ../../assets/prima.svg
+  actions:
+    - text: Browse modules
+      link: stdlib/
+      icon: right-arrow
+      variant: primary
+    - text: Builtin classes
+      link: classes/
+      icon: right-arrow
+    - text: Language repository
+      link: https://github.com/TickPoints/prima-language
+      icon: external
+      variant: minimal
+---
+
+import ModuleGrid from '../../components/ModuleGrid.astro';
+import manifest from '../../data/stdlib.json';
+
+<div class="landing-section">
+
+## Install the toolchain
+
+Every function on this site is callable from a `prima` install: prebuilt binaries for Linux,
+macOS, and Windows, with SHA-256 verification.
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/TickPoints/prima-language/main/install.sh | bash
+```
+
+A taste of the language — exact by default:
+
+```prima
+let squares = [x^2 for x in range(0, 10)];
+println(squares);                     // → [0, 1, 4, 9, ..., 81]
+
+let f(x) = x^2;
+println(f([1, 2, 3]));                // → [1, 4, 9] (broadcast)
+println(derivative(x^2 + sin(x), x)); // → 2 x + \cos(x)
+```
+
+</div>
+
+<div class="landing-section">
+
+## Importable modules
+
+`import` any of these by name; each page documents the module's `@builtin` signatures.
+
+<ModuleGrid items={manifest.modules} kind="module" />
+
+<p class="section-more">
+	<a href={`${import.meta.env.BASE_URL}stdlib/`}>Browse the module index →</a>
+</p>
+
+</div>
+
+<div class="landing-section">
+
+## Builtin value classes
+
+The numeric tower, strings, and collections are classes with method sets modelled on Python's
+stable API.
+
+<ModuleGrid items={manifest.classes} kind="class" />
+
+<p class="section-more">
+	<a href={`${import.meta.env.BASE_URL}classes/`}>Browse the class index →</a>
+</p>
+
+</div>
+
+<div class="landing-section">
+
+## Where this comes from
+
+The stdlib is a set of embedded `.pra` signature modules. `prima doc --stdlib` renders each
+module's `///` comments, and this site regenerates whenever a new `prima` release ships. Every
+reference page links back to the exact `.pra` file it was built from.
+
+- [Language specification (中文, authoritative)](https://github.com/TickPoints/prima-language/blob/main/docs/SPECIFICATIONS-zh_CN.md)
+- [Language specification (English)](https://github.com/TickPoints/prima-language/blob/main/docs/SPECIFICATIONS-en_US.md)
+- [Implementation plan](https://github.com/TickPoints/prima-language/blob/main/docs/IMPLEMENTATION-en_US.md)
+- [Changelog](https://github.com/TickPoints/prima-language/blob/main/CHANGELOG.md)
+- [VS Code extension](https://github.com/TickPoints/vscode-prima)
+
+</div>

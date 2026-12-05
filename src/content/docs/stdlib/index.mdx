@@ -1,0 +1,27 @@
+---
+title: All modules
+description: Every importable module of the Prima standard library, with its one-line summary.
+editUrl: false
+---
+
+import ModuleGrid from '../../../components/ModuleGrid.astro';
+import manifest from '../../../data/stdlib.json';
+
+Every module below is embedded in the toolchain as a `.pra` signature file, and each page is
+rendered from that file's `///` documentation. A module is imported by name:
+
+```prima
+import linalg;
+let m = linalg::Matrix::identity(3);
+```
+
+<ModuleGrid items={manifest.modules} kind="module" />
+
+The system modules are grouped under the `sys::` prefix:
+
+- [`sys::env`](sys-env/) — process environment
+- [`sys::fs`](sys-fs/) — filesystem metadata and traversal
+- [`sys::os`](sys-os/) — OS identification and control
+- [`sys::path`](sys-path/) — path helpers
+- [`sys::process`](sys-process/) — external commands
+- [`sys::term`](sys-term/) — terminal size and TTY detection

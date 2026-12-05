@@ -1,0 +1,14 @@
+---
+title: All classes
+description: Every builtin value class in the Prima standard library, with its method set.
+editUrl: false
+---
+
+import ModuleGrid from '../../../components/ModuleGrid.astro';
+import manifest from '../../../data/stdlib.json';
+
+The builtin classes are the value types of the language: the numeric tower, strings, the
+collections, and the error-handling types. Each page lists the class's fields and methods with
+their signatures and documentation, generated from the embedded `core::` modules.
+
+<ModuleGrid items={manifest.classes} kind="class" />

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tickpoints.github.io/prima-docs/sitemap-index.xml

@@ -9,10 +9,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Initial repository scaffolding: mdbook site skeleton, landing page, and `book.toml`.
-- `scripts/generate.sh` — downloads a `prima` binary (or uses a local one) and
-  regenerates the per-module stdlib reference pages from `prima doc --stdlib`.
-- `scripts/check-and-generate.sh` — workflow entry point that regenerates only when a
-  newer `prima` release exists than the stored version stamp.
-- GitHub Actions: `deploy.yml` (scheduled + manual generation and GitHub Pages deploy)
-  and `ci.yml` (validates generated docs and the mdbook build on PR/push).
+- Astro + Starlight site replacing the mdbook build: splash landing page, module and class
+  indexes, custom 404, Pagefind search, sitemap, robots.txt, favicon set, and an OG card.
+- `src/data/stdlib.json` manifest (version, language-spec version, module/class lists) that
+  drives the sidebar, landing grids, and footer stamp.
+- `scripts/check-site.mjs`: post-build validation of the manifest, page set, built routes,
+  internal links, page metadata, `prima` syntax highlighting, and WCAG AA token contrast.
+- Generated pages carry per-page frontmatter, including a "View source" link to the `.pra`
+  module at the release tag.
+- "Exact & Symbolic" theme: brand-violet tokens with viridis category chips, IBM Plex Sans +
+  JetBrains Mono self-hosted via Fontsource, and tool-style signature headings.
+
+### Changed
+
+- `scripts/generate.sh` now writes Starlight pages and the manifest through
+  `scripts/render_docs.py`: fence-aware splitting, YAML-safe frontmatter, stale-page cleanup,
+  diagnostics detection, and a version stamp derived from `prima --version` in `--binary` mode
+  (previously `unknown`, which failed CI).
+- Release polling moves from daily to every six hours.
+- Deploy workflow split into `build` and `deploy` jobs; deploys run on doc regeneration, pushes
+  to `main`, and manual dispatches, with one retry for the transient Pages artifact-lookup
+  failure.
+- GitHub Actions bumped to `checkout@v7`, `configure-pages@v6`, `upload-pages-artifact@v5`,
+  `deploy-pages@v5`, `setup-node@v7`, removing Node 20 deprecation warnings.
+
+### Removed
+
+- `book.toml`, `src/SUMMARY.md`, `src/index.md`, and the `src/generated/` Markdown tree.
+
+### Fixed
+
+- Intermittent deploy failures (`No artifacts named "github-pages"`) caused by the artifact API
+  not yet exposing an artifact uploaded seconds earlier in the same job.
+- Landing page advertising a stale module list and a version stamp it never rendered.

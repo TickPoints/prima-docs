@@ -1,0 +1,159 @@
+{
+  "version": "v0.7.3",
+  "specVersion": "v2.3",
+  "repo": "TickPoints/prima-language",
+  "modules": [
+    {
+      "slug": "io",
+      "title": "io",
+      "description": "File and data-format helpers (spec §18.4).",
+      "source": "crates/prima-stdlib/src/modules/io.pra"
+    },
+    {
+      "slug": "linalg",
+      "title": "linalg",
+      "description": "Dense matrix operations (spec §18.4).",
+      "source": "crates/prima-stdlib/src/modules/linalg.pra"
+    },
+    {
+      "slug": "math",
+      "title": "math",
+      "description": "Number-theory and polynomial numeric tools (spec §18.6).",
+      "source": "crates/prima-stdlib/src/modules/math.pra"
+    },
+    {
+      "slug": "mem",
+      "title": "mem",
+      "description": "The mem module (spec §12.3/§12.4): explicit reference counting.",
+      "source": "crates/prima-stdlib/src/modules/mem.pra"
+    },
+    {
+      "slug": "num",
+      "title": "num",
+      "description": "Number-theory and radix helpers (spec §18.4).",
+      "source": "crates/prima-stdlib/src/modules/num.pra"
+    },
+    {
+      "slug": "physics",
+      "title": "physics",
+      "description": "CODATA 2022 constants, elementary physics formulas, and Vector3 (spec §7.3 / §18.6).",
+      "source": "crates/prima-stdlib/src/modules/physics.pra"
+    },
+    {
+      "slug": "plot",
+      "title": "plot",
+      "description": "2D plotting helpers (spec §18.4).",
+      "source": "crates/prima-stdlib/src/modules/plot.pra"
+    },
+    {
+      "slug": "render",
+      "title": "render",
+      "description": "Formula rendering (spec §18.6).",
+      "source": "crates/prima-stdlib/src/modules/render.pra"
+    },
+    {
+      "slug": "stats",
+      "title": "stats",
+      "description": "Descriptive statistics and probability distributions (spec §18.4).",
+      "source": "crates/prima-stdlib/src/modules/stats.pra"
+    },
+    {
+      "slug": "sys-env",
+      "title": "sys::env",
+      "description": "Process environment access (spec §18.4).",
+      "source": "crates/prima-stdlib/src/modules/sys_env.pra"
+    },
+    {
+      "slug": "sys-fs",
+      "title": "sys::fs",
+      "description": "Filesystem metadata and directory traversal (spec §18.6).",
+      "source": "crates/prima-stdlib/src/modules/sys_fs.pra"
+    },
+    {
+      "slug": "sys-os",
+      "title": "sys::os",
+      "description": "Operating-system identification and control (spec §18.4).",
+      "source": "crates/prima-stdlib/src/modules/sys_os.pra"
+    },
+    {
+      "slug": "sys-path",
+      "title": "sys::path",
+      "description": "Filesystem path helpers (spec §18.4).",
+      "source": "crates/prima-stdlib/src/modules/sys_path.pra"
+    },
+    {
+      "slug": "sys-process",
+      "title": "sys::process",
+      "description": "Run external commands and capture their output (spec §18.6).",
+      "source": "crates/prima-stdlib/src/modules/sys_process.pra"
+    },
+    {
+      "slug": "sys-term",
+      "title": "sys::term",
+      "description": "Terminal size and TTY detection (spec §18.6).",
+      "source": "crates/prima-stdlib/src/modules/sys_term.pra"
+    },
+    {
+      "slug": "time",
+      "title": "time",
+      "description": "Wall-clock time and durations (spec §18.4).",
+      "source": "crates/prima-stdlib/src/modules/time.pra"
+    }
+  ],
+  "classes": [
+    {
+      "slug": "core-array",
+      "title": "core::array",
+      "description": "The Array type and its method set (spec §11.3).",
+      "source": "crates/prima-stdlib/src/modules/array.pra"
+    },
+    {
+      "slug": "core-char",
+      "title": "core::char",
+      "description": "The Char type and its method set (spec §18.1).",
+      "source": "crates/prima-stdlib/src/modules/char.pra"
+    },
+    {
+      "slug": "core-dict",
+      "title": "core::dict",
+      "description": "The Dict type and its method set (spec §11.6).",
+      "source": "crates/prima-stdlib/src/modules/dict.pra"
+    },
+    {
+      "slug": "core-number",
+      "title": "core::number",
+      "description": "The Number type and its method set (spec §9/§18.1).",
+      "source": "crates/prima-stdlib/src/modules/number.pra"
+    },
+    {
+      "slug": "core-option",
+      "title": "core::option",
+      "description": "The Option type and its method set (spec §16.3/§18.1).",
+      "source": "crates/prima-stdlib/src/modules/option.pra"
+    },
+    {
+      "slug": "core-result",
+      "title": "core::result",
+      "description": "The Result type and its method set (spec §16.1/§16.3/§18.1).",
+      "source": "crates/prima-stdlib/src/modules/result.pra"
+    },
+    {
+      "slug": "core-set",
+      "title": "core::set",
+      "description": "The Set type and its method set (spec §11.6).",
+      "source": "crates/prima-stdlib/src/modules/set.pra"
+    },
+    {
+      "slug": "core-string",
+      "title": "core::string",
+      "description": "The String type and its method set (spec §18.1).",
+      "source": "crates/prima-stdlib/src/modules/string.pra"
+    },
+    {
+      "slug": "core-tuple",
+      "title": "core::tuple",
+      "description": "The Tuple type and its method set (spec §4.4/§18.1).",
+      "source": "crates/prima-stdlib/src/modules/tuple.pra"
+    }
+  ]
+}

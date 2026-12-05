@@ -1,0 +1,287 @@
+/* ============================================================================
+   Prima Standard Library — "Exact & Symbolic" theme
+   ---------------------------------------------------------------------------
+   Base tokens come from the brand mark (violet #8b7bff -> #3b2c8f) and the
+   toolchain's viridis plot palette. Starlight's own tokens are remapped so
+   every component (nav, sidebar, search, code blocks, tables) inherits them.
+
+   Contrast notes (WCAG 2.2 AA):
+     dark  text #d8d2ea on #0b0a14 .... 12.4:1
+     dark  muted #a9a3c2 on #0b0a14 ....  8.2:1
+     dark  links #cfc6ff on #13111f .... 11.0:1
+     light text #35304a on #fbfaff .... 10.5:1
+     light muted #5d5773 on #fbfaff ....  6.6:1
+     light links #4b3ac0 on #fbfaff ....  6.6:1
+   ========================================================================== */
+
+@layer starlight.base {
+	:root {
+		/* Brand */
+		--prima-violet: #8b7bff;
+		--prima-deep: #3b2c8f;
+		--prima-glow: rgb(139 123 255 / 0.16);
+		--prima-hairline: rgb(139 123 255 / 0.22);
+
+		/* Category colours (viridis anchors: #21918c teal, #fde725 yellow) */
+		--chip-module-bg: #10302e;
+		--chip-module-fg: #7fd8d2;
+		--chip-class-bg: #2b2506;
+		--chip-class-fg: #f3d94c;
+
+		/* Dark surfaces */
+		--sl-color-white: #ffffff;
+		--sl-color-gray-1: #eeeaff;
+		--sl-color-gray-2: #d8d2ea;
+		--sl-color-gray-3: #a9a3c2;
+		--sl-color-gray-4: #6b6394;
+		--sl-color-gray-5: #221d36;
+		--sl-color-gray-6: #13111f;
+		--sl-color-black: #0b0a14;
+
+		--sl-color-accent-low: #241d4d;
+		--sl-color-accent: #8b7bff;
+		--sl-color-accent-high: #cfc6ff;
+
+		--sl-color-bg-inline-code: #1a1630;
+		--sl-color-hairline: #201b33;
+		--sl-color-hairline-light: #2a2540;
+		--sl-color-hairline-shade: #0b0a14;
+		--sl-color-backdrop-overlay: hsl(255 30% 6% / 0.72);
+
+		/* Type */
+		--sl-font: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+		--sl-font-mono:
+			'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+		--sl-content-width: 47rem;
+		--sl-sidebar-width: 19rem;
+		--sl-line-height: 1.7;
+		--sl-line-height-headings: 1.25;
+	}
+
+	:root[data-theme='light'] {
+		--prima-glow: rgb(59 44 143 / 0.1);
+		--prima-hairline: rgb(59 44 143 / 0.2);
+
+		--chip-module-bg: #e2f5f3;
+		--chip-module-fg: #0d4f4b;
+		--chip-class-bg: #fbf3c9;
+		--chip-class-fg: #6a5a00;
+
+		--sl-color-white: #16121f;
+		--sl-color-gray-1: #241f33;
+		--sl-color-gray-2: #35304a;
+		--sl-color-gray-3: #5d5773;
+		--sl-color-gray-4: #7a72a3;
+		--sl-color-gray-5: #ded8ef;
+		--sl-color-gray-6: #f1edfb;
+		--sl-color-gray-7: #f7f4ff;
+		--sl-color-black: #fbfaff;
+
+		--sl-color-accent-low: #ece7ff;
+		--sl-color-accent: #4b3ac0;
+		--sl-color-accent-high: #2b2170;
+
+		--sl-color-text-accent: var(--sl-color-accent);
+		--sl-color-bg-inline-code: #f1edfb;
+		--sl-color-hairline: #e8e3f6;
+		--sl-color-hairline-light: #ded8ef;
+		--sl-color-hairline-shade: #f1edfb;
+		--sl-color-backdrop-overlay: hsl(255 20% 40% / 0.55);
+	}
+}
+
+/* ---------------------------------------------------------------------------
+   Canvas: a very quiet violet aurora behind the content, fading out.
+   ------------------------------------------------------------------------ */
+body {
+	background-image:
+		radial-gradient(55rem 26rem at 50% -12%, var(--prima-glow), transparent 70%),
+		radial-gradient(35rem 22rem at 100% 0%, rgb(253 231 37 / 0.05), transparent 65%);
+	background-repeat: no-repeat;
+	background-attachment: fixed;
+}
+
+::selection {
+	background: rgb(139 123 255 / 0.4);
+	color: var(--sl-color-white);
+}
+
+/* ---------------------------------------------------------------------------
+   Chrome: nav, sidebar, links
+   ------------------------------------------------------------------------ */
+header.header {
+	border-bottom: 1px solid var(--prima-hairline);
+	backdrop-filter: blur(8px);
+}
+
+header.header .site-title {
+	letter-spacing: -0.015em;
+	font-weight: 600;
+}
+
+header.header img {
+	border-radius: 6px;
+	box-shadow: 0 0 0 1px var(--prima-hairline);
+}
+
+/* Module keys in the sidebar are code; render them as code. */
+.sidebar-content a[aria-current='page'] {
+	font-weight: 600;
+}
+
+.sidebar-content a {
+	font-family: var(--sl-font-mono);
+	font-size: var(--sl-text-xs);
+	letter-spacing: -0.01em;
+}
+
+.sidebar .group-label,
+.sidebar .top-level > li > a {
+	font-family: var(--sl-font);
+	letter-spacing: normal;
+}
+
+a {
+	text-decoration-color: color-mix(in srgb, var(--sl-color-text-accent) 45%, transparent);
+	text-underline-offset: 0.18em;
+	transition: text-decoration-color 150ms ease;
+}
+
+a:hover {
+	text-decoration-color: var(--sl-color-text-accent);
+}
+
+:focus-visible {
+	outline: 2px solid var(--sl-color-accent);
+	outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Signatures: generated pages render each definition as `## \`signature\``.
+   That heading is the page's real content, so it gets tool-style framing
+   instead of the display-heading size used by hand-written prose.
+   ------------------------------------------------------------------------ */
+.sl-markdown-content h2:has(code) {
+	margin-top: 2.25rem;
+	margin-bottom: 0.4rem;
+	padding: 0.6rem 0.9rem 0.65rem 1rem;
+	border-left: 3px solid var(--prima-violet);
+	border-radius: 0 0.4rem 0.4rem 0;
+	background: linear-gradient(
+		90deg,
+		color-mix(in srgb, var(--prima-violet) 14%, transparent),
+		transparent 75%
+	);
+	font-size: var(--sl-text-base);
+	line-height: 1.5;
+}
+
+.sl-markdown-content h2:has(code) > code {
+	font-family: var(--sl-font-mono);
+	font-size: 0.9375rem;
+	font-weight: 500;
+	letter-spacing: -0.015em;
+	color: var(--sl-color-gray-1);
+	overflow-wrap: anywhere;
+}
+
+/* Doc paragraphs directly under a signature read as notes for that symbol. */
+.sl-markdown-content h2:has(code) + p {
+	margin-top: 0.35rem;
+	color: var(--sl-color-gray-2);
+}
+
+/* Inline code: the language's own types and symbols are always mono. */
+.sl-markdown-content code:not(pre code) {
+	font-family: var(--sl-font-mono);
+	font-size: 0.9em;
+	padding: 0.1em 0.35em;
+	border: 1px solid var(--prima-hairline);
+	border-radius: 0.25rem;
+	background: var(--sl-color-bg-inline-code);
+	color: var(--sl-color-gray-1);
+}
+
+/* The class member lists are bullet lists of signatures. */
+.sl-markdown-content li code {
+	white-space: normal;
+}
+
+/* ---------------------------------------------------------------------------
+   Splash hero
+   ------------------------------------------------------------------------ */
+.hero {
+	gap: 2rem;
+}
+
+.hero img {
+	width: 9rem;
+	height: auto;
+	aspect-ratio: 1;
+	border-radius: 2rem;
+	box-shadow:
+		0 0 0 1px var(--prima-hairline),
+		0 30px 60px -20px rgb(59 44 143 / 0.55);
+}
+
+.hero .copy h1 {
+	font-family: var(--sl-font);
+	letter-spacing: -0.03em;
+}
+
+.hero .tagline {
+	color: var(--sl-color-gray-2);
+	max-width: 34rem;
+}
+
+.hero .actions .sl-link-button {
+	border-radius: 0.5rem;
+	padding: 0.6rem 1.15rem;
+	font-weight: 500;
+}
+
+/* ---------------------------------------------------------------------------
+   Landing sections
+   ------------------------------------------------------------------------ */
+.landing-section {
+	margin-top: 3.5rem;
+}
+
+.landing-section > h2 {
+	font-size: var(--sl-text-2xl);
+	letter-spacing: -0.02em;
+	margin-bottom: 0.25rem;
+}
+
+.landing-section > p {
+	color: var(--sl-color-gray-3);
+	margin-bottom: 1.5rem;
+}
+
+.section-more {
+	margin-top: 1rem;
+	font-size: var(--sl-text-sm);
+}
+
+.section-more a {
+	font-family: var(--sl-font-mono);
+	font-size: var(--sl-text-xs);
+	text-decoration: none;
+}
+
+.section-more a:hover {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+
+/* ---------------------------------------------------------------------------
+   Reduced motion
+   ------------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
+}

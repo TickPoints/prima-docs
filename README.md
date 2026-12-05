@@ -1,57 +1,89 @@
 # prima-docs
 
 Auto-generated reference documentation for the [Prima](https://github.com/TickPoints/prima-language)
-standard library, published with [mdbook](https://rust-lang.github.io/mdBook/) to GitHub Pages.
+standard library, published to GitHub Pages with [Astro](https://astro.build) +
+[Starlight](https://starlight.astro.build).
 
-The standard library of Prima is a set of embedded `.pra` signature modules plus the
-builtin value classes; `prima doc --stdlib` renders each module's `///` comments into
-Markdown. This repo wraps that output into a browsable site:
+**Live site:** https://tickpoints.github.io/prima-docs/
 
-- **`prima-docs`** builds and deploys the site.
-- A scheduled GitHub Actions workflow polls the latest `prima` release; when a newer
-  version appears it downloads the prebuilt `prima` binary, regenerates the reference
-  pages, commits the diff, and redeploys (manual `workflow_dispatch` also supported).
+The standard library of Prima is a set of embedded `.pra` signature modules plus the builtin
+value classes; `prima doc --stdlib` renders each module's `///` comments into Markdown. This repo
+turns that output into a browsable site and keeps it in sync with releases:
+
+- A scheduled GitHub Actions workflow polls the latest `prima` release every six hours. When a
+  newer version appears it downloads the prebuilt `prima` binary, regenerates the reference
+  pages and the manifest, commits the diff, and deploys (manual `workflow_dispatch` also
+  supported).
+- Pushes to `main` that touch the site deploy immediately.
 
 ## Layout
 
 ```text
-book.toml                mdbook configuration
+astro.config.mjs            site config; sidebar derived from src/data/stdlib.json
 src/
-  index.md               landing page
-  generated/             per-module reference pages + version stamp (generated)
+  content/docs/
+    index.mdx               hand-written splash landing (imports the manifest)
+    stdlib/index.mdx        module index
+    classes/index.mdx       class index
+    stdlib/<slug>.md        generated: frontmatter + `prima doc` body
+    classes/<slug>.md       generated
+    i18n/en.json            empty UI-translation override (silences a Starlight warning)
+  data/stdlib.json          generated manifest: version, spec version, modules, classes
+  components/               ModuleGrid, Footer, EditLink overrides
+  styles/custom.css         theme tokens (dark + light), signature styling
+  lib/prima.tmLanguage.json vendored `.pra` grammar (from vscode-prima)
+  assets/                   brand mark and the OG-card source
+  pages/404.astro           custom not-found page
+public/                     favicon set, og.png, robots.txt
 scripts/
-  generate.sh            download prima, run `prima doc --stdlib`, split into pages
-  check-and-generate.sh  workflow entry: regenerate only when a newer release exists
+  generate.sh               resolve a prima binary, run `prima doc --stdlib`
+  render_docs.py            split into pages + manifest, clean stale pages
+  check-and-generate.sh     workflow entry: regenerate only for a newer release
+  check-site.mjs            post-build validator (manifest, routes, links, contrast)
 .github/workflows/
-  deploy.yml             scheduled + manual generation/deploy to GitHub Pages
-  ci.yml                 validate generated docs and mdbook build on PR/push
+  deploy.yml                scheduled + manual + push build/deploy to GitHub Pages
+  ci.yml                    build + validate on PR/push
 ```
 
-## Local build
+## Local development
+
+Requires [Bun](https://bun.sh) (the repo pins `packageManager`) and Node 22.23+.
 
 ```bash
-# Regenerate the reference pages from a local prima binary (optionally at a tag)
-./scripts/generate.sh --binary /path/to/prima        # uses the latest installed build
-./scripts/generate.sh --version v0.3.0               # downloads the release binary
-
-mdbook build        # -> book/
-mdbook serve        # local preview at http://localhost:3000
+bun install
+bun run dev            # http://localhost:4321/prima-docs/
+bun run build          # -> dist/
+bun run check:site     # validates dist/ against the manifest
 ```
 
-## How it works
+## Regenerating the reference
 
-`prima doc --stdlib` concatenates one `# Module \`name\`` section per embedded module.
-`generate.sh`:
+```bash
+./scripts/generate.sh --binary /path/to/prima   # uses a local binary (stamp from `prima --version`)
+./scripts/generate.sh --version v0.7.3          # downloads the release binary
+bun run update                                 # compare latest release to the stored stamp
+```
 
-1. resolves the `prima` binary (given `--binary`, or downloaded for a `--version`/latest tag);
-2. runs `prima doc --stdlib` and splits the output on `# Module` headers into
-   `src/generated/<slug>.md` (`sys::path` -> `sys-path.md`);
-3. writes `src/generated/modules.md` and `src/generated/classes.md` (module / builtin-class
-   indexes), `src/generated/SUMMARY.md`, and stamps `src/generated/version.txt`.
+`generate.sh` runs `prima doc --stdlib`, fails loudly on diagnostics or empty output, and hands
+the stream to `render_docs.py`, which writes one page per module/class with frontmatter
+(`title`, `description`, and an `editUrl` pointing at the `.pra` source at the release tag),
+removes pages for modules that no longer exist, and rewrites `src/data/stdlib.json`. Output is
+deterministic: a regen only produces a diff when the toolchain's documentation actually changed.
 
-`check-and-generate.sh` (used by the deploy workflow) compares the latest
-`TickPoints/prima-language` release against the stored version stamp and only
-regenerates when they differ, so an unchanged site is not churned.
+## Theme
+
+"Exact & Symbolic": brand violet (`#8b7bff` → `#3b2c8f`) from the Prima mark, viridis
+(`#21918c` / `#fde725`) for module/class category chips, IBM Plex Sans for prose and JetBrains
+Mono for every signature. Fonts are self-hosted through Fontsource. `src/assets/og-card.svg`
+renders to `public/og.png` with:
+
+```bash
+rsvg-convert -w 1200 -h 630 src/assets/og-card.svg -o public/og.png
+```
+
+Favicons are rendered from `src/assets/prima.svg`; the `.pra` TextMate grammar is copied from
+[`vscode-prima`](https://github.com/TickPoints/vscode-prima) and registered with
+Expressive Code, so code fences marked `prima` are highlighted by the same rules as the editor.
 
 ## License
 

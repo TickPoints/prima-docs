@@ -1,10 +1,13 @@
-# Deploy the stdlib reference site to GitHub Pages.
+# Build and deploy the stdlib reference site to GitHub Pages.
 #
 # Triggers:
-#   - schedule: poll the latest `prima` release once a day; regenerate and redeploy
-#     only when a newer release exists than the stored version stamp.
-#   - workflow_dispatch: manual redeploy; `force: true` regenerates even when the
+#   - schedule: poll the latest `prima` release every 6 hours; regenerate and
+#     redeploy only when a newer release exists than the stored version stamp.
+#   - workflow_dispatch: manual deploy; `force: true` regenerates even when the
 #     latest release matches the stored stamp.
+#   - push to main: site/tooling changes are deployed immediately. Regenerated
+#     doc commits are pushed with GITHUB_TOKEN, which intentionally does not
+#     trigger another workflow run, so there is no loop.
 #
 # Note: the Pages deployment source must be set to "GitHub Actions" in the repo
 # settings (Settings -> Pages -> Build and deployment -> Source -> GitHub Actions).
@@ -13,13 +16,23 @@ name: deploy
 
 on:
   schedule:
-    - cron: '0 3 * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
     inputs:
       force:
-        description: 'Force regeneration even when the version stamp is current'
+        description: 'Regenerate and deploy even when the version stamp is current'
         type: boolean
         default: false
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'public/**'
+      - 'astro.config.mjs'
+      - 'package.json'
+      - 'bun.lock'
+      - 'scripts/**'
+      - '.github/workflows/deploy.yml'
 
 permissions:
   contents: write
@@ -28,23 +41,23 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  update-docs:
-    name: Regenerate and deploy docs
+  build:
+    name: Regenerate and build
     runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
-      - name: Regenerate reference pages (skip when version stamp is current)
+      - name: Regenerate reference pages (only when a newer release exists)
         run: |
           if [ "${{ inputs.force }}" = "true" ]; then
-            VERSION="$(curl -fsSL "https://api.github.com/repos/TickPoints/prima-language/releases/latest" \
-              | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')"
-            ./scripts/generate.sh --version "$VERSION"
+            ./scripts/generate.sh
           else
             ./scripts/check-and-generate.sh
           fi
@@ -59,28 +72,56 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add src/
-            VERSION="$(cat src/generated/version.txt)"
+            VERSION="$(python3 -c 'import json; print(json.load(open("src/data/stdlib.json"))["version"])')"
             git commit -m "docs: regenerate stdlib reference for ${VERSION}"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Install mdbook
-        uses: peaceiris/actions-mdbook@v2
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
         with:
-          mdbook-version: 'latest'
+          node-version: '24'
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
 
       - name: Build site
-        run: mdbook build
+        run: bun run build
+
+      - name: Validate generated content and links
+        run: bun run check:site
 
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: book
+          path: dist
+          retention-days: 1
 
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    # Scheduled runs deploy only when a new release regenerated the docs; pushes
+    # and manual dispatches always deploy.
+    if: needs.build.outputs.changed == 'true' || github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: https://tickpoints.github.io/prima-docs/
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        # The artifact can take a moment to become visible to the deployment API;
+        # a single retry absorbs that transient failure.
+        continue-on-error: true
+
+      - name: Retry deploy after a transient artifact lookup failure
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5

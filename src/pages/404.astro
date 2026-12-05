@@ -1,0 +1,91 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+const base = import.meta.env.BASE_URL;
+const links = [
+	{ href: `${base}stdlib/`, label: 'All importable modules', detail: 'linalg, stats, plot, physics, sys::…' },
+	{ href: `${base}classes/`, label: 'All builtin classes', detail: 'String, Array, Dict, Number, …' },
+	{
+		href: 'https://github.com/TickPoints/prima-language',
+		label: 'Prima language repository',
+		detail: 'Source, specification, and releases',
+	},
+	{
+		href: 'https://github.com/TickPoints/vscode-prima',
+		label: 'VS Code extension',
+		detail: 'Highlighting and live `prima check` diagnostics',
+	},
+];
+---
+
+<StarlightPage
+	frontmatter={{
+		title: 'Page not found',
+		description: 'That page does not exist in the Prima standard library reference.',
+		editUrl: false,
+		template: 'splash',
+		hero: {
+			title: '404',
+			tagline:
+				'This symbol, module, or page does not exist — it may have moved when the reference was rebuilt for a newer Prima release.',
+		},
+	}}
+>
+	<div class="landing-section">
+		<h2>Where to go next</h2>
+		<p>
+			Search indexes every signature, method, and doc paragraph in the reference. Or jump
+			straight to one of these:
+		</p>
+		<ul class="not-found-links">
+			{
+				links.map((link) => (
+					<li>
+						<a href={link.href}>
+							<span class="label">{link.label}</span>
+							<span class="detail">{link.detail}</span>
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<style>
+		.not-found-links {
+			display: grid;
+			grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+			gap: 0.75rem;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		.not-found-links a {
+			display: flex;
+			flex-direction: column;
+			gap: 0.2rem;
+			padding: 0.9rem 1rem;
+			border: 1px solid var(--sl-color-hairline-light);
+			border-radius: 0.5rem;
+			text-decoration: none;
+		}
+
+		.not-found-links a:hover {
+			border-color: var(--prima-violet);
+			background: color-mix(in srgb, var(--sl-color-gray-6) 70%, transparent);
+		}
+
+		.label {
+			font-family: var(--sl-font-mono);
+			font-size: 0.9rem;
+			font-weight: 600;
+			color: var(--sl-color-gray-1);
+		}
+
+		.detail {
+			font-size: 0.8125rem;
+			color: var(--sl-color-gray-3);
+		}
+	</style>
+</StarlightPage>
