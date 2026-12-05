@@ -183,6 +183,11 @@ a:hover {
 	letter-spacing: -0.015em;
 	color: var(--sl-color-gray-1);
 	overflow-wrap: anywhere;
+	/* Reset Starlight's inline-code pill: the heading frame is the container. */
+	background: none;
+	border: 0;
+	padding: 0;
+	margin: 0;
 }
 
 /* Doc paragraphs directly under a signature read as notes for that symbol. */
@@ -192,7 +197,7 @@ a:hover {
 }
 
 /* Inline code: the language's own types and symbols are always mono. */
-.sl-markdown-content code:not(pre code) {
+.sl-markdown-content :is(p, li, dd, td, th) code {
 	font-family: var(--sl-font-mono);
 	font-size: 0.9em;
 	padding: 0.1em 0.35em;
