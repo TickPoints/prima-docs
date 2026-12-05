@@ -79,7 +79,7 @@ counting the module-doc paragraphs — pass `SOURCES_DIR` (or `--sources-dir`) t
 
 ## Theme
 
-"Exact & Symbolic": brand violet (`#8b7bff` → `#3b2c8f`) from the Prima mark, viridis
+"Exact & Symbolic": petrol-and-mint palette derived from the brand mark (`#173b4b` → `#0b1d30`, mint `#70e5c5`), viridis
 (`#21918c` / `#fde725`) for module/class category chips, IBM Plex Sans for prose and JetBrains
 Mono for every signature. Fonts are self-hosted through Fontsource. `src/assets/og-card.svg`
 renders to `public/og.png` with:

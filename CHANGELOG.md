@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Refreshed the Prima logo, favicons, and social preview to match the new project icon.
+- Re-derived the site palette from the new mark: petrol surfaces, mint accent ramp, and a
+  matching OG card (contrast re-checked for both themes).
 - Generated pages now put each definition's `///` description **below** its signature heading
   (module docs stay on top); the module-doc boundary is recovered from the `.pra` source at the
   release tag, and the pass is covered by `scripts/test_render_docs.py`.

@@ -1,108 +1,114 @@
 /* ============================================================================
    Prima Standard Library — "Exact & Symbolic" theme
    ---------------------------------------------------------------------------
-   Base tokens come from the brand mark (violet #8b7bff -> #3b2c8f) and the
-   toolchain's viridis plot palette. Starlight's own tokens are remapped so
-   every component (nav, sidebar, search, code blocks, tables) inherits them.
+   Base tokens come from the brand mark (petrol #173b4b -> #0b1d30 with mint
+   #70e5c5 and bone #f4faf7 strokes) and the toolchain's viridis plot palette.
+   Starlight's own tokens are remapped so every component (nav, sidebar, search,
+   code blocks, tables) inherits them.
 
-   Contrast notes (WCAG 2.2 AA):
-     dark  text #d8d2ea on #0b0a14 .... 12.4:1
-     dark  muted #a9a3c2 on #0b0a14 ....  8.2:1
-     dark  links #cfc6ff on #13111f .... 11.0:1
-     light text #35304a on #fbfaff .... 10.5:1
-     light muted #5d5773 on #fbfaff ....  6.6:1
-     light links #4b3ac0 on #fbfaff ....  6.6:1
+   Contrast notes (WCAG 2.2 AA), verified by scripts/check-site.mjs:
+     dark  text  #d5e3df on #070d12 .... 14.8:1
+     dark  muted #9db1b8 on #070d12 ....  8.8:1
+     dark  links #bdf7e8 on #0c1620 .... 15.3:1
+     light text  #2b4149 on #f7fbfa .... 10.3:1
+     light muted #4c626a on #f7fbfa ....  6.2:1
+     light links #0e6b58 on #f7fbfa ....  6.2:1
    ========================================================================== */
 
 /* Unlayered on purpose: declarations inside one of Starlight's cascade layers
    would lose to Starlight's own defaults, which are bundled *after* customCss. */
 :root {
 	/* Brand */
-	--prima-violet: #8b7bff;
-		--prima-deep: #3b2c8f;
-		--prima-glow: rgb(139 123 255 / 0.16);
-		--prima-hairline: rgb(139 123 255 / 0.22);
+	--prima-brand: #70e5c5;
+	--prima-line: #70e5c5;
+	--prima-deep: #173b4b;
+	--prima-bone: #f4faf7;
+	--prima-glow: rgb(112 229 197 / 0.14);
+	--prima-veil: rgb(112 229 197 / 0.05);
+	--prima-hairline: rgb(112 229 197 / 0.2);
 
-		/* Category colours (viridis anchors: #21918c teal, #fde725 yellow) */
-		--chip-module-bg: #10302e;
-		--chip-module-fg: #7fd8d2;
-		--chip-class-bg: #2b2506;
-		--chip-class-fg: #f3d94c;
+	/* Category colours (viridis anchors: #21918c teal, #fde725 yellow) */
+	--chip-module-bg: #10302e;
+	--chip-module-fg: #7fd8d2;
+	--chip-class-bg: #2b2506;
+	--chip-class-fg: #f3d94c;
 
-		/* Dark surfaces */
-		--sl-color-white: #ffffff;
-		--sl-color-gray-1: #eeeaff;
-		--sl-color-gray-2: #d8d2ea;
-		--sl-color-gray-3: #a9a3c2;
-		--sl-color-gray-4: #6b6394;
-		--sl-color-gray-5: #221d36;
-		--sl-color-gray-6: #13111f;
-		--sl-color-black: #0b0a14;
+	/* Dark surfaces */
+	--sl-color-white: #ffffff;
+	--sl-color-gray-1: #e7f2ef;
+	--sl-color-gray-2: #d5e3df;
+	--sl-color-gray-3: #9db1b8;
+	--sl-color-gray-4: #5f7883;
+	--sl-color-gray-5: #1b2c38;
+	--sl-color-gray-6: #0c1620;
+	--sl-color-black: #070d12;
 
-		--sl-color-accent-low: #241d4d;
-		--sl-color-accent: #8b7bff;
-		--sl-color-accent-high: #cfc6ff;
+	--sl-color-accent-low: #10352f;
+	--sl-color-accent: #70e5c5;
+	--sl-color-accent-high: #bdf7e8;
 
-		--sl-color-bg-inline-code: #1a1630;
-		--sl-color-hairline: #201b33;
-		--sl-color-hairline-light: #2a2540;
-		--sl-color-hairline-shade: #0b0a14;
-		--sl-color-backdrop-overlay: hsl(255 30% 6% / 0.72);
+	--sl-color-bg-inline-code: #101d28;
+	--sl-color-hairline: #132330;
+	--sl-color-hairline-light: #1b2c38;
+	--sl-color-hairline-shade: #070d12;
+	--sl-color-backdrop-overlay: hsl(197 40% 6% / 0.72);
 
-		/* Type */
-		--sl-font: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
-		--sl-font-mono:
-			'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-		--sl-content-width: 47rem;
-		--sl-sidebar-width: 19rem;
-		--sl-line-height: 1.7;
-		--sl-line-height-headings: 1.25;
-	}
+	/* Type */
+	--sl-font: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+	--sl-font-mono:
+		'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	--sl-content-width: 47rem;
+	--sl-sidebar-width: 19rem;
+	--sl-line-height: 1.7;
+	--sl-line-height-headings: 1.25;
+}
 
-	:root[data-theme='light'] {
-		--prima-glow: rgb(59 44 143 / 0.1);
-		--prima-hairline: rgb(59 44 143 / 0.2);
+:root[data-theme='light'] {
+	--prima-line: #0e6b58;
+	--prima-glow: rgb(23 59 75 / 0.08);
+	--prima-veil: rgb(23 59 75 / 0.06);
+	--prima-hairline: rgb(23 59 75 / 0.16);
 
-		--chip-module-bg: #e2f5f3;
-		--chip-module-fg: #0d4f4b;
-		--chip-class-bg: #fbf3c9;
-		--chip-class-fg: #6a5a00;
+	--chip-module-bg: #e2f5f3;
+	--chip-module-fg: #0d4f4b;
+	--chip-class-bg: #fbf3c9;
+	--chip-class-fg: #6a5a00;
 
-		--sl-color-white: #16121f;
-		--sl-color-gray-1: #241f33;
-		--sl-color-gray-2: #35304a;
-		--sl-color-gray-3: #5d5773;
-		--sl-color-gray-4: #7a72a3;
-		--sl-color-gray-5: #ded8ef;
-		--sl-color-gray-6: #f1edfb;
-		--sl-color-gray-7: #f7f4ff;
-		--sl-color-black: #fbfaff;
+	--sl-color-white: #0e1e24;
+	--sl-color-gray-1: #14262c;
+	--sl-color-gray-2: #2b4149;
+	--sl-color-gray-3: #4c626a;
+	--sl-color-gray-4: #6f858c;
+	--sl-color-gray-5: #cfe4dd;
+	--sl-color-gray-6: #eaf4f1;
+	--sl-color-gray-7: #f2f8f6;
+	--sl-color-black: #f7fbfa;
 
-		--sl-color-accent-low: #ece7ff;
-		--sl-color-accent: #4b3ac0;
-		--sl-color-accent-high: #2b2170;
+	--sl-color-accent-low: #d8f2ea;
+	--sl-color-accent: #0e6b58;
+	--sl-color-accent-high: #0a4a3f;
 
-		--sl-color-text-accent: var(--sl-color-accent);
-		--sl-color-bg-inline-code: #f1edfb;
-		--sl-color-hairline: #e8e3f6;
-		--sl-color-hairline-light: #ded8ef;
-		--sl-color-hairline-shade: #f1edfb;
-		--sl-color-backdrop-overlay: hsl(255 20% 40% / 0.55);
+	--sl-color-text-accent: var(--sl-color-accent);
+	--sl-color-bg-inline-code: #eaf4f1;
+	--sl-color-hairline: #dcebe6;
+	--sl-color-hairline-light: #cfe4dd;
+	--sl-color-hairline-shade: #eaf4f1;
+	--sl-color-backdrop-overlay: hsl(180 20% 40% / 0.55);
 }
 
 /* ---------------------------------------------------------------------------
-   Canvas: a very quiet violet aurora behind the content, fading out.
+   Canvas: a very quiet petrol/mint aurora behind the content, fading out.
    ------------------------------------------------------------------------ */
 body {
 	background-image:
 		radial-gradient(55rem 26rem at 50% -12%, var(--prima-glow), transparent 70%),
-		radial-gradient(35rem 22rem at 100% 0%, rgb(253 231 37 / 0.05), transparent 65%);
+		radial-gradient(35rem 22rem at 100% 0%, var(--prima-veil), transparent 65%);
 	background-repeat: no-repeat;
 	background-attachment: fixed;
 }
 
 ::selection {
-	background: rgb(139 123 255 / 0.4);
+	background: rgb(112 229 197 / 0.35);
 	color: var(--sl-color-white);
 }
 
@@ -165,11 +171,11 @@ a:hover {
 	margin-top: 2.25rem;
 	margin-bottom: 0.4rem;
 	padding: 0.6rem 0.9rem 0.65rem 1rem;
-	border-left: 3px solid var(--prima-violet);
+	border-left: 3px solid var(--prima-line);
 	border-radius: 0 0.4rem 0.4rem 0;
 	background: linear-gradient(
 		90deg,
-		color-mix(in srgb, var(--prima-violet) 14%, transparent),
+		color-mix(in srgb, var(--prima-line) 14%, transparent),
 		transparent 75%
 	);
 	font-size: var(--sl-text-base);
@@ -226,7 +232,7 @@ a:hover {
 	border-radius: 2rem;
 	box-shadow:
 		0 0 0 1px var(--prima-hairline),
-		0 30px 60px -20px rgb(59 44 143 / 0.55);
+		0 30px 60px -20px rgb(23 59 75 / 0.6);
 }
 
 .hero .copy h1 {

@@ -265,16 +265,16 @@ const isLayered = (css, index) => {
 	return stack.some(Boolean);
 };
 
-const tokenIndex = customCss.indexOf('--prima-violet:');
+const tokenIndex = customCss.indexOf('--prima-brand:');
 if (tokenIndex === -1) {
-	fail('theme: --prima-violet missing from custom.css');
+	fail('theme: --prima-brand missing from custom.css');
 } else if (isLayered(customCss, tokenIndex)) {
 	fail('theme: palette tokens are inside an @layer, so Starlight defaults would win');
 }
 
 for (const file of readdirSync(join(DIST, '_astro')).filter((name) => name.endsWith('.css'))) {
 	const built = readFileSync(join(DIST, '_astro', file), 'utf8');
-	for (const marker of ['--prima-violet:#', '--sl-color-accent:#8b7bff']) {
+	for (const marker of ['--prima-brand:#', '--sl-color-accent:#70e5c5']) {
 		const index = built.indexOf(marker);
 		if (index !== -1 && isLayered(built, index)) {
 			fail(`theme: ${file} ships ${marker} inside an @layer (defaults would win)`);

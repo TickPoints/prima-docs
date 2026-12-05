@@ -84,8 +84,8 @@ export default defineConfig({
         { tag: 'meta', attrs: { property: 'og:image', content: `${siteUrl}og.png` } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
         { tag: 'meta', attrs: { property: 'og:image:height', content: '630' } },
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#0b0a14', media: '(prefers-color-scheme: dark)' } },
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#fbfaff', media: '(prefers-color-scheme: light)' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#070d12', media: '(prefers-color-scheme: dark)' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#f7fbfa', media: '(prefers-color-scheme: light)' } },
       ],
       sidebar: [
         { label: 'Standard Library', ...group('stdlib', manifest.modules, 'All modules') },
