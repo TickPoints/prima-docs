@@ -11,9 +11,9 @@ Python 3 `dict` methods, adapted to Prima naming. Read-only methods are native; 
 write back through the receiver binding (spec §11.6); `copy` is layered (`@builtin(O2)`, spec
 §18.4) with a `.pra` fallback of the same semantics.
 
-An unordered key → value mapping with hashable keys (spec §11.6); mutating methods write back.
-
 ## `class Dict`
+
+An unordered key → value mapping with hashable keys (spec §11.6); mutating methods write back.
 
 - method `pub len(self) -> Integer` — Returns the number of entries in `self`.
 - method `pub get(self, key: Value) -> Option<Value>` — The value for `key`, or `None` when absent.

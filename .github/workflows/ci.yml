@@ -26,6 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Test the doc renderer
+        run: python3 scripts/test_render_docs.py
+
       - name: Set up Bun
         uses: oven-sh/setup-bun@v2
 

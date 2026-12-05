@@ -8,14 +8,14 @@ editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-
 The `@builtin` declarations below are signature-only; each binds to the Rust-hosted
 implementation registered under `sys::os::<name>`.
 
-The name of the operating system (e.g. `"linux"`, `"windows"`).
-
 ## `pub fn name() -> String`
 
-The CPU architecture (e.g. `"x86_64"`, `"aarch64"`).
+The name of the operating system (e.g. `"linux"`, `"windows"`).
 
 ## `pub fn arch() -> String`
 
-Terminate the process with the given exit `code`.
+The CPU architecture (e.g. `"x86_64"`, `"aarch64"`).
 
 ## `pub fn exit(code: Integer)`
+
+Terminate the process with the given exit `code`.

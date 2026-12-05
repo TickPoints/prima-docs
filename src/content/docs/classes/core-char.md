@@ -10,9 +10,9 @@ and feed `prima doc` and diagnostic notes (spec §4.1/§16.4). `is_digit` is lay
 (`@builtin(O2)`, spec §18.4): its `.pra` fallback is `self.code() >= 48 && self.code() <= 57`,
 matching the native ASCII-digit predicate.
 
-A single Unicode scalar value (spec §4.6).
-
 ## `class Char`
+
+A single Unicode scalar value (spec §4.6).
 
 - method `pub len(self) -> Integer` — `1` (a char is one scalar value).
 - method `pub is_digit(self) -> Bool` — `true` when `self` is an ASCII decimal digit (`0`–`9`).

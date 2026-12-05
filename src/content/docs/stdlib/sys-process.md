@@ -11,13 +11,13 @@ implementation registered under `sys::process::<name>`.
 Trust boundary: `run` and `exit_code` execute arbitrary commands through the platform shell
 with the privileges of the host process. Only run commands you trust.
 
+## `pub fn run(cmd: String) -> Result<String, String>`
+
 Run `cmd` through the platform shell (`sh -c` on unix, `cmd /C` on Windows), capturing both
 stdout and stderr. On success returns stdout; on a non-zero exit returns an error carrying the
 exit code and the captured output. Runs arbitrary commands — see the module trust boundary.
 
-## `pub fn run(cmd: String) -> Result<String, String>`
+## `pub fn exit_code(cmd: String) -> Result<Integer, String>`
 
 The exit status of running `cmd` through the platform shell. A non-zero status is still `Ok`;
 an error is returned only when the shell could not be spawned. Runs arbitrary commands.
-
-## `pub fn exit_code(cmd: String) -> Result<Integer, String>`

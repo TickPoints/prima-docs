@@ -11,9 +11,9 @@ Python 3 `set` methods, adapted to Prima naming. Read-only methods are native; m
 write back through the receiver binding (spec §11.6); `symmetric_difference` is layered
 (`@builtin(O2)`, spec §18.4) with a `.pra` fallback of the same semantics.
 
-A deduplicated collection of hashable elements (spec §11.6); mutating methods write back.
-
 ## `class Set`
+
+A deduplicated collection of hashable elements (spec §11.6); mutating methods write back.
 
 - method `pub len(self) -> Integer` — Returns the number of elements in `self`.
 - method `pub contains(self, value: Value) -> Bool` — Returns `true` when `value` is an element.

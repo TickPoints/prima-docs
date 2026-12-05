@@ -11,9 +11,9 @@ are the collapse family (spec §9.2–9.6) also available as free functions (`to
 predicates/accessors (`is_integer`/`abs`/`numerator`/...) are numeric methods (spec §18.1).
 Numeric methods are native: they are the compute hotspots and mostly not expressible in `.pra`.
 
-A number in the exact tower `Integer < Rational < Real < Complex` or a fixed-width collapse.
-
 ## `class Number`
+
+A number in the exact tower `Integer < Rational < Real < Complex` or a fixed-width collapse.
 
 - method `pub to_f32(self) -> F32` — Collapse to a 32-bit float (spec §9.2).
 - method `pub to_f64(self) -> F64` — Collapse to a 64-bit float (spec §9.2).

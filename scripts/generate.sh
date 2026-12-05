@@ -17,11 +17,14 @@
 #   REPO           default TickPoints/prima-language
 #   TARGET         default x86_64-unknown-linux-gnu
 #   MODULES_PATH   default crates/prima-stdlib/src/modules
+#   SOURCES_DIR    optional local `modules/` directory for the doc-boundary lookup
+#                  (otherwise the `.pra` files are fetched from the release tag)
 set -euo pipefail
 
 REPO="${REPO:-TickPoints/prima-language}"
 TARGET="${TARGET:-x86_64-unknown-linux-gnu}"
 MODULES_PATH="${MODULES_PATH:-crates/prima-stdlib/src/modules}"
+SOURCES_DIR="${SOURCES_DIR:-}"
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DOCS_DIR="$ROOT/src/content/docs/stdlib"
@@ -120,6 +123,11 @@ fi
 
 # 2. Split into pages + manifest, cleaning stale pages.
 mkdir -p "$DOCS_DIR" "$CLASSES_DIR" "$DATA_DIR"
+EXTRA_ARGS=()
+if [[ -n "$SOURCES_DIR" ]]; then
+  EXTRA_ARGS=(--sources-dir "$SOURCES_DIR")
+fi
+
 python3 "$ROOT/scripts/render_docs.py" \
   --input "$ALL" \
   --docs-dir "$DOCS_DIR" \
@@ -128,6 +136,7 @@ python3 "$ROOT/scripts/render_docs.py" \
   --version "$STAMP" \
   --repo "$REPO" \
   --modules-path "$MODULES_PATH" \
-  --spec-version "$SPEC_VERSION"
+  --spec-version "$SPEC_VERSION" \
+  "${EXTRA_ARGS[@]}"
 
 echo "done: pages in src/content/docs/{stdlib,classes}/, manifest in src/data/stdlib.json"

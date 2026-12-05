@@ -37,7 +37,8 @@ src/
 public/                     favicon set, og.png, robots.txt
 scripts/
   generate.sh               resolve a prima binary, run `prima doc --stdlib`
-  render_docs.py            split into pages + manifest, clean stale pages
+  render_docs.py            split into pages + manifest, reorder docs, clean stale pages
+  test_render_docs.py       unit tests for the page-ordering pass
   check-and-generate.sh     workflow entry: regenerate only for a newer release
   check-site.mjs            post-build validator (manifest, routes, links, contrast)
 .github/workflows/
@@ -69,6 +70,12 @@ the stream to `render_docs.py`, which writes one page per module/class with fron
 (`title`, `description`, and an `editUrl` pointing at the `.pra` source at the release tag),
 removes pages for modules that no longer exist, and rewrites `src/data/stdlib.json`. Output is
 deterministic: a regen only produces a diff when the toolchain's documentation actually changed.
+
+`prima doc` prints a definition's `///` docs *above* its heading; `render_docs.py` moves them
+below (signature first, description second). The boundary between a module's `//!` docs and its
+first definition's docs is recovered by fetching the `.pra` source at the release tag and
+counting the module-doc paragraphs — pass `SOURCES_DIR` (or `--sources-dir`) to use a local
+`modules/` checkout instead. `python3 scripts/test_render_docs.py` covers that pass.
 
 ## Theme
 

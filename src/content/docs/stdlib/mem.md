@@ -10,12 +10,12 @@ raised only by `clone()`; `let b = a` shares the same class-instance handle and 
 change the count (spec §12.3). The count is `1 + clone calls` and never decreases: the host
 layer has no destructor hooks.
 
+## `pub class Arc`
+
 An explicitly reference-counted handle (spec §12.3).
 
 The count starts at 1 in `new`, `clone` raises it by one, `get` returns the payload, and
 `strong_count` reports the current value. `let b = a` shares the handle without counting.
-
-## `pub class Arc`
 
 - field `value: Value` — The payload held by this handle.
 - field `count: Integer` — The explicit reference count (monotonically non-decreasing).

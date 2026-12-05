@@ -17,9 +17,9 @@ Naming/semantics notes: `split("")` returns the array of single characters (Pyth
 `casefold` is a simplified lowercase (Python `casefold` also folds e.g. `ß` → `ss`);
 `is_digit` uses Unicode `Numeric` (Python `isdigit` excludes fractions).
 
-A UTF-8 string value (value-semantic copies; methods return new strings).
-
 ## `class String`
+
+A UTF-8 string value (value-semantic copies; methods return new strings).
 
 - method `pub new() -> Self` — An empty string.
 - method `pub len(self) -> Integer` — Returns the number of Unicode scalar values in `self`.

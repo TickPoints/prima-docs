@@ -11,9 +11,9 @@ Python 3 `list` methods, adapted to Prima naming. Read-only methods are native; 
 write back through the receiver binding (spec §11.3); `copy` is layered (`@builtin(O2)`, spec
 §18.4) with a `.pra` fallback of the same semantics.
 
-A heterogeneous, growable array (spec §11.3): value-semantic copies; mutating methods write back.
-
 ## `class Array`
+
+A heterogeneous, growable array (spec §11.3): value-semantic copies; mutating methods write back.
 
 - method `pub len(self) -> Integer` — Returns the number of elements in `self`.
 - method `pub is_empty(self) -> Bool` — Returns `true` when `self` has no elements.

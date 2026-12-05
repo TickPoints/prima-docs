@@ -22,6 +22,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Generated pages now put each definition's `///` description **below** its signature heading
+  (module docs stay on top); the module-doc boundary is recovered from the `.pra` source at the
+  release tag, and the pass is covered by `scripts/test_render_docs.py`.
 - `scripts/generate.sh` now writes Starlight pages and the manifest through
   `scripts/render_docs.py`: fence-aware splitting, YAML-safe frontmatter, stale-page cleanup,
   diagnostics detection, and a version stamp derived from `prima --version` in `--binary` mode
