@@ -36,5 +36,3 @@ Build a duration of `n` whole seconds.
 Build a duration of `n` milliseconds.
 
 ## `pub fn Duration::from_millis(n: Integer) -> Number`
-
-v0.7.3
