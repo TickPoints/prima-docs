@@ -109,6 +109,112 @@ class ReorderTests(unittest.TestCase):
             ],
         )
 
+    def test_keeps_block_member_sections_after_the_member_list(self):
+        lines = [
+            "intro.",
+            "",
+            "An explicitly reference-counted handle.",
+            "",
+            "## `pub class V`",
+            "",
+            "- method `pub dot()`",
+            "- method `pub add()`",
+            "",
+            "#### method `pub dot()`",
+            "",
+            "Dot product.",
+            "",
+            "```pra",
+            "println(6);",
+            "```",
+        ]
+        out = rd.reorder_definitions(lines, 1)
+        self.assertEqual(
+            out,
+            [
+                "intro.",
+                "",
+                "## `pub class V`",
+                "",
+                "An explicitly reference-counted handle.",
+                "",
+                "- method `pub dot()`",
+                "- method `pub add()`",
+                "",
+                "#### method `pub dot()`",
+                "",
+                "Dot product.",
+                "",
+                "```pra",
+                "println(6);",
+                "```",
+            ],
+        )
+
+    def test_class_member_sections_survive_at_end_of_module(self):
+        lines = [
+            "class doc.",
+            "",
+            "## `pub class C`",
+            "",
+            "- method `pub m()`",
+            "",
+            "#### method `pub m()`",
+            "",
+            "Member doc.",
+        ]
+        out = rd.reorder_definitions(lines, 0)
+        self.assertEqual(
+            out,
+            [
+                "## `pub class C`",
+                "",
+                "class doc.",
+                "",
+                "- method `pub m()`",
+                "",
+                "#### method `pub m()`",
+                "",
+                "Member doc.",
+            ],
+        )
+
+    def test_class_tail_keeps_following_content(self):
+        lines = [
+            "class doc.",
+            "",
+            "## `pub class C`",
+            "",
+            "- method `pub m()`",
+            "",
+            "#### method `pub m()`",
+            "",
+            "Member doc.",
+            "",
+            "Next definition docs.",
+            "",
+            "## `pub fn f()`",
+        ]
+        out = rd.reorder_definitions(lines, 0)
+        self.assertEqual(
+            out,
+            [
+                "## `pub class C`",
+                "",
+                "class doc.",
+                "",
+                "- method `pub m()`",
+                "",
+                "#### method `pub m()`",
+                "",
+                "Member doc.",
+                "",
+                "Next definition docs.",
+                "",
+                "## `pub fn f()`",
+            ],
+        )
+
     def test_multiline_paragraphs_are_moved_whole(self):
         lines = [
             "intro.",

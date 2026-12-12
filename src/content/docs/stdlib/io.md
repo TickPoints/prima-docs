@@ -1,7 +1,7 @@
 ---
 title: "io"
 description: "File and data-format helpers (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/io.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/io.pra"
 ---
 `io`: file and data-format helpers (spec §18.4).
 
@@ -29,6 +29,13 @@ Whether a file or directory exists at `path`.
 
 Parse `s` as JSON into a `Value` (arrays/objects become arrays/dicts).
 
+
+```pra
+import io;
+println(io::json_parse("[1, 2, 3]"));
+// expect: [1, 2, 3]
+```
+
 ## `pub fn json_stringify(v: Value) -> Result<String, String>`
 
 Serialize `v` to a JSON string.
@@ -44,6 +51,13 @@ Serialize `v` to JSON and write it to `path`.
 ## `pub fn csv_parse(s: String) -> Result<Array<Array<String>>, String>`
 
 Parse `s` as CSV into a table of string cells.
+
+
+```pra
+import io;
+println(io::csv_parse("a,b\n1,2"));
+// expect: [[a, b], [1, 2]]
+```
 
 ## `pub fn csv_stringify(rows: Array<Array<String>>) -> Result<String, String>`
 

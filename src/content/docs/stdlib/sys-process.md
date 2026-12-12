@@ -1,7 +1,7 @@
 ---
 title: "sys::process"
 description: "Run external commands and capture their output (spec §18.6)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/sys_process.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/sys_process.pra"
 ---
 `sys::process`: run external commands and capture their output (spec §18.6).
 

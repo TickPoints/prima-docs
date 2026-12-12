@@ -202,6 +202,42 @@ a:hover {
 	color: var(--sl-color-gray-2);
 }
 
+/* v0.7.4: class members with multi-line docs or examples get a `#### signature`
+   block after the member list (upstream moves them out of the list to preserve
+   code fences). Frame it as a lighter sub-signature so it reads as a detail of
+   the class rather than another top-level definition. */
+.sl-markdown-content h4:has(code) {
+	margin-top: 1.75rem;
+	margin-bottom: 0.35rem;
+	padding: 0.35rem 0.75rem 0.4rem 0.8rem;
+	border-left: 2px solid color-mix(in srgb, var(--prima-line) 55%, transparent);
+	border-radius: 0 0.3rem 0.3rem 0;
+	background: linear-gradient(
+		90deg,
+		color-mix(in srgb, var(--prima-line) 8%, transparent),
+		transparent 70%
+	);
+	font-size: var(--sl-text-sm);
+	line-height: 1.5;
+}
+
+.sl-markdown-content h4:has(code) > code {
+	font-family: var(--sl-font-mono);
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--sl-color-gray-2);
+	overflow-wrap: anywhere;
+	background: none;
+	border: 0;
+	padding: 0;
+	margin: 0;
+}
+
+.sl-markdown-content h4:has(code) + p {
+	margin-top: 0.25rem;
+	color: var(--sl-color-gray-2);
+}
+
 /* Inline code: the language's own types and symbols are always mono. */
 .sl-markdown-content :is(p, li, dd, td, th) code {
 	font-family: var(--sl-font-mono);

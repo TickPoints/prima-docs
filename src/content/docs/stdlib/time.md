@@ -1,7 +1,7 @@
 ---
 title: "time"
 description: "Wall-clock time and durations (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/time.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/time.pra"
 ---
 `time`: wall-clock time and durations (spec §18.4).
 
@@ -32,6 +32,13 @@ Parse a time `s` with a `strftime`-style format string.
 ## `pub fn Duration::from_secs(n: Integer) -> Number`
 
 Build a duration of `n` whole seconds.
+
+
+```pra
+import time;
+println(time::Duration::from_secs(5));
+// expect: 5
+```
 
 ## `pub fn Duration::from_millis(n: Integer) -> Number`
 

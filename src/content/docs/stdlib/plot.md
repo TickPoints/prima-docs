@@ -1,7 +1,7 @@
 ---
 title: "plot"
 description: "2D plotting helpers (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/plot.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/plot.pra"
 ---
 `plot`: 2D plotting helpers (spec §18.4).
 

@@ -61,7 +61,7 @@ bun run check:site     # validates dist/ against the manifest
 
 ```bash
 ./scripts/generate.sh --binary /path/to/prima   # uses a local binary (stamp from `prima --version`)
-./scripts/generate.sh --version v0.7.3          # downloads the release binary
+./scripts/generate.sh --version v0.7.4          # downloads the release binary
 bun run update                                 # compare latest release to the stored stamp
 ```
 
@@ -75,7 +75,13 @@ deterministic: a regen only produces a diff when the toolchain's documentation a
 below (signature first, description second). The boundary between a module's `//!` docs and its
 first definition's docs is recovered by fetching the `.pra` source at the release tag and
 counting the module-doc paragraphs — pass `SOURCES_DIR` (or `--sources-dir`) to use a local
-`modules/` checkout instead. `python3 scripts/test_render_docs.py` covers that pass.
+`modules/` checkout instead, and `SPEC_VERSION=v2.3` to skip the GitHub lookup offline.
+
+Since v0.7.4, a class member whose docs span lines or contain a fenced example is emitted as a
+`#### member signature` block after the class member list (flattening it onto the list line
+would destroy the fence). The reorder pass keeps those blocks attached to their class instead
+of treating them as docs for the next definition. `python3 scripts/test_render_docs.py` covers
+both passes.
 
 ## Theme
 
@@ -90,7 +96,8 @@ rsvg-convert -w 1200 -h 630 src/assets/og-card.svg -o public/og.png
 
 Favicons are rendered from `src/assets/prima.svg`; the `.pra` TextMate grammar is copied from
 [`vscode-prima`](https://github.com/TickPoints/vscode-prima) and registered with
-Expressive Code, so code fences marked `prima` are highlighted by the same rules as the editor.
+Expressive Code, so code fences marked `prima` (or `pra`, the language the toolchain emits in
+its doc examples) are highlighted by the same rules as the editor.
 
 ## License
 

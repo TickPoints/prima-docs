@@ -1,5 +1,5 @@
 {
-  "version": "v0.7.3",
+  "version": "v0.7.4",
   "specVersion": "v2.3",
   "repo": "TickPoints/prima-language",
   "modules": [
@@ -8,6 +8,12 @@
       "title": "io",
       "description": "File and data-format helpers (spec §18.4).",
       "source": "crates/prima-stdlib/src/modules/io.pra"
+    },
+    {
+      "slug": "iter",
+      "title": "iter",
+      "description": "Array-processing helpers (chunks, windows, flattening, deduplication, rotations, search, permutations, combinations). Pure Prima; no Rust implementation.",
+      "source": "crates/prima-stdlib/src/modules/iter.pra"
     },
     {
       "slug": "linalg",
@@ -32,6 +38,12 @@
       "title": "num",
       "description": "Number-theory and radix helpers (spec §18.4).",
       "source": "crates/prima-stdlib/src/modules/num.pra"
+    },
+    {
+      "slug": "ops",
+      "title": "ops",
+      "description": "Operator-overloading interfaces (spec §18.5). impl ops::Add for T { ... } and the other operators are handled by the parser/runtime; importing this module makes the namespace explicitly available and…",
+      "source": "crates/prima-stdlib/src/modules/ops.pra"
     },
     {
       "slug": "physics",
@@ -92,6 +104,12 @@
       "title": "sys::term",
       "description": "Terminal size and TTY detection (spec §18.6).",
       "source": "crates/prima-stdlib/src/modules/sys_term.pra"
+    },
+    {
+      "slug": "text",
+      "title": "text",
+      "description": "Small text utilities (wrapping, truncation, indentation, slugs, edit distance, palindromes, whitespace normalization). Pure Prima; all operations count Unicode scalar values, not bytes, and never…",
+      "source": "crates/prima-stdlib/src/modules/text.pra"
     },
     {
       "slug": "time",

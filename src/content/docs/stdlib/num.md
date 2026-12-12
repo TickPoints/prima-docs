@@ -1,7 +1,7 @@
 ---
 title: "num"
 description: "Number-theory and radix helpers (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/num.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/num.pra"
 ---
 `num`: number-theory and radix helpers (spec §18.4).
 
@@ -40,3 +40,93 @@ Parse `s` as an integer in the given `radix` (2..=36).
 
 The `n`-th Fibonacci number (spec §18.4): a layered `@builtin(O1)`. A Rust fast path is used when
 `opt_level >= O1`; otherwise this `.pra` body (a simple linear recurrence) is the fallback.
+
+## `pub fn factorial(n: Integer) -> Result<Integer, String>`
+
+`n!` for `n >= 0`, exact (the result widens to `Integer` as needed).
+
+
+```pra
+import num;
+println(num::factorial(5));
+// expect: 120
+```
+
+## `pub fn binomial(n: Integer, k: Integer) -> Result<Integer, String>`
+
+The binomial coefficient `C(n, k)` for `0 <= k <= n`, exact.
+
+
+```pra
+import num;
+println(num::binomial(10, 3));
+// expect: 120
+```
+
+## `pub fn divisors(n: Integer) -> Result<Array<Integer>, String>`
+
+All positive divisors of `n > 0`, ascending.
+
+
+```pra
+import num;
+println(num::divisors(12));
+// expect: [1, 2, 3, 4, 6, 12]
+```
+
+## `pub fn integer_sqrt(n: Integer) -> Result<Integer, String>`
+
+The floor of the non-negative square root of `n`.
+
+
+```pra
+import num;
+println(num::integer_sqrt(17));
+// expect: 4
+```
+
+## `pub fn is_square(n: Integer) -> Bool`
+
+`true` when `n` is a perfect square (`n < 0` is `false`).
+
+
+```pra
+import num;
+println(num::is_square(49));
+// expect: true
+```
+
+## `pub fn bit_count(n: Integer) -> Result<Integer, String>`
+
+Number of `1` bits in the non-negative binary representation of `n`.
+
+
+```pra
+import num;
+println(num::bit_count(255));
+// expect: 8
+```
+
+## `pub fn random_float(a: F64, b: F64) -> F64`
+
+A uniform random `F64` in `[a, b)`; requires finite bounds with `a <= b`.
+
+
+```pra
+import num;
+let x = num::random_float(0.0, 1.0);
+println(x >= 0.0 && x < 1.0);
+// expect: true
+```
+
+## `pub fn random_choice(values: Array<Value>) -> Result<Value, String>`
+
+A uniformly chosen element of a non-empty array.
+
+
+```pra
+import num;
+let x = num::random_choice([1, 2, 3]);
+println(x >= 1 && x <= 3);
+// expect: true
+```

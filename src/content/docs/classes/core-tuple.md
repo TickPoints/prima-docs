@@ -1,7 +1,7 @@
 ---
 title: "core::tuple"
 description: "The Tuple type and its method set (spec §4.4/§18.1)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/tuple.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/tuple.pra"
 ---
 The `Tuple` type and its method set (spec §4.4/§18.1).
 
@@ -18,3 +18,14 @@ An immutable, fixed-length sequence of values (spec §4.4).
 - method `pub index(self, value: Value) -> Integer` — The index of the first occurrence of `value`, or an error when absent.
 - method `pub first(self) -> Option<Value>` — The first element, or `None` when empty.
 - method `pub last(self) -> Option<Value>` — The last element, or `None` when empty.
+- method `pub to_array(self) -> Array<Value>`
+
+#### method `pub to_array(self) -> Array<Value>`
+
+The elements of `self` as an array.
+
+
+```pra
+println((1, 2, 3).to_array());
+// expect: [1, 2, 3]
+```

@@ -1,7 +1,7 @@
 ---
 title: "sys::path"
 description: "Filesystem path helpers (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/sys_path.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/sys_path.pra"
 ---
 `sys::path`: filesystem path helpers (spec §18.4).
 
@@ -19,6 +19,13 @@ The final component of `p`, or `None` when it has none.
 ## `pub fn extension(p: String) -> Option<String>`
 
 The extension of `p` (without the dot), or `None`.
+
+
+```pra
+import sys::path;
+println(sys::path::extension("a.txt"));
+// expect: txt
+```
 
 ## `pub fn parent(p: String) -> Option<String>`
 

@@ -1,7 +1,7 @@
 ---
 title: "core::string"
 description: "The String type and its method set (spec §18.1)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/string.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/string.pra"
 ---
 The `String` type and its method set (spec §18.1).
 
@@ -57,9 +57,9 @@ A UTF-8 string value (value-semantic copies; methods return new strings).
 - method `pub rfind(self, pat: String) -> Option<Integer>` — The char index of the last occurrence of `pat`, or `None`; `rfind("")` is `len`.
 - method `pub removeprefix(self, prefix: String) -> String` — `self` without the `prefix`, or unchanged when it does not start with `prefix`.
 - method `pub removesuffix(self, suffix: String) -> String` — `self` without the `suffix`, or unchanged when it does not end with `suffix`.
-- method `pub ljust(self, width: Integer, fill: String) -> String` — Left-pad with `fill` (repeated) to at least `width` characters.
-- method `pub rjust(self, width: Integer, fill: String) -> String` — Right-pad with `fill` (repeated) to at least `width` characters.
-- method `pub center(self, width: Integer, fill: String) -> String` — Center `self` in `width` columns, padding with `fill` (extra goes right).
+- method `pub ljust(self, width: Integer, fill: String) -> String` — Left-pad with the first character of `fill` to at least `width` characters.
+- method `pub rjust(self, width: Integer, fill: String) -> String` — Right-pad with the first character of `fill` to at least `width` characters.
+- method `pub center(self, width: Integer, fill: String) -> String` — Center `self` in `width` columns, padding with the first character of `fill` (extra goes right).
 - method `pub zfill(self, width: Integer) -> String` — Zero-pad on the left (after any leading `+`/`-`) to at least `width` characters.
 - method `pub splitlines(self) -> Array<String>` — Split on line boundaries (`\n`, with a trailing `\r` stripped), keeping no trailing empty line.
 - method `pub expandtabs(self, tabsize: Integer) -> String` — Expand tab characters to the next multiple of `tabsize` columns.

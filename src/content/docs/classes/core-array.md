@@ -1,7 +1,7 @@
 ---
 title: "core::array"
 description: "The Array type and its method set (spec §11.3)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/array.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/array.pra"
 ---
 The `Array` type and its method set (spec §11.3).
 
@@ -24,6 +24,9 @@ A heterogeneous, growable array (spec §11.3): value-semantic copies; mutating m
 - method `pub first(self) -> Option<Value>` — The first element, or `None` when empty.
 - method `pub last(self) -> Option<Value>` — The last element, or `None` when empty.
 - method `pub copy(self) -> Array<Value>` — A shallow copy of `self`.
+- method `pub slice(self, start: Integer, end: Integer) -> Array<Value>`
+- method `pub concat(self, other: Array<Value>) -> Array<Value>`
+- method `pub repeat(self, n: Integer) -> Array<Value>`
 - method `pub push(self, value: Value) -> Nil` — Append `value` to the end of `self`.
 - method `pub pop(self) -> Option<Value>` — Remove and return the last element, or `None` when empty.
 - method `pub append(self, value: Value) -> Nil` — Append `value` to the end of `self` (alias of `push`).
@@ -33,3 +36,37 @@ A heterogeneous, growable array (spec §11.3): value-semantic copies; mutating m
 - method `pub clear(self) -> Nil` — Remove every element from `self`.
 - method `pub sort(self) -> Nil` — Sort `self` in place (spec §11.3).
 - method `pub reverse(self) -> Nil` — Reverse `self` in place (spec §11.3).
+
+#### method `pub slice(self, start: Integer, end: Integer) -> Array<Value>`
+
+A Python-style `[start, end)` slice; negative indices count from the end and bounds clamp.
+
+
+```pra
+println([10, 20, 30, 40].slice(1, 3));
+// expect: [20, 30]
+```
+
+
+
+#### method `pub concat(self, other: Array<Value>) -> Array<Value>`
+
+Concatenate `other` after `self`, returning a new array.
+
+
+```pra
+println([1, 2].concat([3, 4]));
+// expect: [1, 2, 3, 4]
+```
+
+
+
+#### method `pub repeat(self, n: Integer) -> Array<Value>`
+
+A new array containing `self` repeated `n` times (`n <= 0` is empty).
+
+
+```pra
+println([1, 2].repeat(2));
+// expect: [1, 2, 1, 2]
+```

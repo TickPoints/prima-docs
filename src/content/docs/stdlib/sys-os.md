@@ -1,7 +1,7 @@
 ---
 title: "sys::os"
 description: "Operating-system identification and control (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/sys_os.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/sys_os.pra"
 ---
 `sys::os`: operating-system identification and control (spec §18.4).
 

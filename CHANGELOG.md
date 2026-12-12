@@ -22,6 +22,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Regenerated the reference for v0.7.4: longer `///` docs with runnable examples, plus the new
+  `iter`, `ops`, and `text` modules. Doc examples fence their code as `pra`, which the site
+  already aliases to its `prima` grammar.
+- `render_docs.py` keeps v0.7.4's `#### member signature` blocks attached to their class (the
+  toolchain emits them when a member's docs span lines or contain a code fence), so member
+  examples are no longer dropped at the end of a class page. Covered by tests.
+- `generate.sh` accepts `SPEC_VERSION` to skip the spec lookup when regenerating offline.
 - Refreshed the Prima logo, favicons, and social preview to match the new project icon.
 - Re-derived the site palette from the new mark: petrol surfaces, mint accent ramp, and a
   matching OG card (contrast re-checked for both themes).

@@ -1,7 +1,7 @@
 ---
 title: "math"
 description: "Number-theory and polynomial numeric tools (spec §18.6)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/math.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/math.pra"
 ---
 `math`: number-theory and polynomial numeric tools (spec §18.6).
 
@@ -66,3 +66,56 @@ a degree-0 polynomial has no roots (empty result).
 
 The first `n` terms of the simple continued fraction of `x` (`n >= 1`); the expansion stops
 early when it terminates exactly.
+
+## `pub fn clamp(x: F64, lo: F64, hi: F64) -> Result<F64, String>`
+
+Clamp `x` to the inclusive range `[lo, hi]`; `lo > hi` is an error.
+
+
+```pra
+import math;
+println(math::clamp(5.0, 0.0, 3.0));
+// expect: 3
+```
+
+## `pub fn lerp(a: F64, b: F64, t: F64) -> F64`
+
+Linear interpolation `a + (b - a) * t`.
+
+
+```pra
+import math;
+println(math::lerp(0.0, 10.0, 0.5));
+// expect: 5
+```
+
+## `pub fn smoothstep(edge0: F64, edge1: F64, x: F64) -> F64`
+
+Smooth Hermite interpolation from `edge0` to `edge1`, clamped to `[0, 1]`.
+
+## `pub fn deg2rad(deg: F64) -> F64`
+
+Convert degrees to radians.
+
+
+```pra
+import math;
+println(math::deg2rad(180.0));
+// expect: 3.141592653589793
+```
+
+## `pub fn rad2deg(rad: F64) -> F64`
+
+Convert radians to degrees.
+
+## `pub fn is_close(a: F64, b: F64, rel_tol: F64, abs_tol: F64) -> Bool`
+
+Relative/absolute tolerance comparison: `|a-b| <= abs_tol + rel_tol*max(|a|,|b|)`.
+Negative tolerances return `false`.
+
+
+```pra
+import math;
+println(math::is_close(1.0, 1.0 + 1e-12, 1e-9, 0.0));
+// expect: true
+```

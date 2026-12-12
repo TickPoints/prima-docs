@@ -1,7 +1,7 @@
 ---
 title: "physics"
 description: "CODATA 2022 constants, elementary physics formulas, and Vector3 (spec §7.3 / §18.6)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/physics.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/physics.pra"
 ---
 `physics`: CODATA 2022 constants, elementary physics formulas, and `Vector3` (spec §7.3 / §18.6).
 
@@ -124,6 +124,13 @@ Linear momentum from mass `m` and velocity `v`: `m·v`.
 
 Kinetic energy from mass `m` and speed `v`: `½·m·v²`.
 
+
+```pra
+import physics;
+println(physics::kinetic_energy(2.0, 3.0));
+// expect: 9
+```
+
 ## `pub fn potential_energy(m: F64, g: F64, h: F64) -> F64`
 
 Gravitational potential energy from mass `m`, gravity `g`, and height `h`: `m·g·h`.
@@ -178,6 +185,13 @@ Coulomb force between charges `q1` and `q2` separated by distance `r`:
 
 Ohm's law: voltage across resistance `r` carrying current `i`: `i·r`.
 
+
+```pra
+import physics;
+println(physics::ohm_voltage(2.0, 3.0));
+// expect: 6
+```
+
 ## `pub fn ohm_current(v: F64, r: F64) -> F64`
 
 Ohm's law: current through resistance `r` under voltage `v`: `v/r`.
@@ -201,7 +215,20 @@ A 3-component vector over `F64` with the usual vector algebra.
 - method `pub add(self, o: Vector3) -> Vector3` — Component-wise sum `self + o`.
 - method `pub sub(self, o: Vector3) -> Vector3` — Component-wise difference `self - o`.
 - method `pub scale(self, s: F64) -> Vector3` — Scalar multiple `s·self`.
-- method `pub dot(self, o: Vector3) -> F64` — Dot product `self · o`.
+- method `pub dot(self, o: Vector3) -> F64`
 - method `pub cross(self, o: Vector3) -> Vector3` — Right-handed cross product `self × o`.
 - method `pub length(self) -> F64` — Euclidean length `|self|`.
 - method `pub normalize(self) -> Vector3` — Unit vector in the direction of `self`; the zero vector is returned unchanged.
+
+#### method `pub dot(self, o: Vector3) -> F64`
+
+Dot product `self · o`.
+
+
+```pra
+import physics;
+let a = physics::Vector3::new(1.0, 2.0, 3.0);
+let b = physics::Vector3::new(1.0, 1.0, 1.0);
+println(a.dot(b));
+// expect: 6
+```

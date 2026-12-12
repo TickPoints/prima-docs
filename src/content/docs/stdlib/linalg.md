@@ -1,7 +1,7 @@
 ---
 title: "linalg"
 description: "Dense matrix operations (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/linalg.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/linalg.pra"
 ---
 `linalg`: dense matrix operations (spec §18.4).
 
@@ -36,6 +36,13 @@ Build a matrix from its columns (each inner array is one column).
 
 Return the transpose of `M`.
 
+
+```pra
+import linalg;
+println(linalg::transpose([[1.0, 2.0], [3.0, 4.0]]));
+// expect: [[1, 3], [2, 4]]
+```
+
 ## `pub fn inverse(M: Matrix<F64>) -> Matrix<F64>`
 
 Return the inverse of square `M`; errors when `M` is singular.
@@ -43,6 +50,13 @@ Return the inverse of square `M`; errors when `M` is singular.
 ## `pub fn determinant(M: Matrix<F64>) -> F64`
 
 Compute the determinant of square `M`.
+
+
+```pra
+import linalg;
+println(linalg::determinant([[1.0, 2.0], [3.0, 4.0]]));
+// expect: -2
+```
 
 ## `pub fn trace(M: Matrix<F64>) -> F64`
 
@@ -64,6 +78,13 @@ Compute the condition number of `M` (largest over smallest singular value).
 
 Compute the dot product of two vectors.
 
+
+```pra
+import linalg;
+println(linalg::dot([1.0, 2.0], [3.0, 4.0]));
+// expect: 11
+```
+
 ## `pub fn cross(v1: Array<F64>, v2: Array<F64>) -> Array<F64>`
 
 Compute the cross product of two 3-vectors.
@@ -82,7 +103,8 @@ Compute the singular value decomposition `M = U S V`; returns `(U, singular valu
 
 ## `pub fn eigen(M: Matrix<F64>) -> Tuple<Array<F64>, Matrix<F64>>`
 
-Compute eigenvalues and eigenvectors of `M`; returns `(eigenvalues, eigenvectors)`.
+Compute eigenvalues and eigenvectors of a symmetric `M`; returns `(eigenvalues, eigenvectors)`.
+Non-symmetric matrices are rejected (the implementation uses the symmetric eigensolver).
 
 ## `pub fn cholesky(M: Matrix<F64>) -> Matrix<F64>`
 

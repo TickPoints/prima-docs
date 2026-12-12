@@ -1,7 +1,7 @@
 ---
 title: "mem"
 description: "The mem module (spec §12.3/§12.4): explicit reference counting."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/mem.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/mem.pra"
 ---
 The `mem` module (spec §12.3/§12.4): explicit reference counting.
 

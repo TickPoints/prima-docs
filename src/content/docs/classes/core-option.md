@@ -1,7 +1,7 @@
 ---
 title: "core::option"
 description: "The Option type and its method set (spec §16.3/§18.1)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.3/crates/prima-stdlib/src/modules/option.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/option.pra"
 ---
 The `Option` type and its method set (spec §16.3/§18.1).
 
@@ -18,3 +18,14 @@ An optional value: `Some(v)` or `None` (spec §4.4).
 - method `pub unwrap(self) -> Value` — The inner value, panicking on `None`.
 - method `pub unwrap_or(self, default: Value) -> Value` — The inner value, or `default` on `None`.
 - method `pub expect(self, message: String) -> Value` — The inner value, panicking with `message` on `None`.
+- method `pub ok_or(self, err: String) -> Result<Value, String>`
+
+#### method `pub ok_or(self, err: String) -> Result<Value, String>`
+
+`Some(v)` becomes `Ok(v)`; `None` becomes `Err(err)`.
+
+
+```pra
+println(Some(3).ok_or("missing"));
+// expect: 3
+```

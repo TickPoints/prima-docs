@@ -11,6 +11,9 @@ Input is the concatenated Markdown that `prima doc --stdlib` prints: one
   (`## `...``) heading instead of above it, which is how `prima doc` prints it.
   The module's own `//!` docs stay at the top; the boundary between them and the
   first definition's docs is recovered from the `.pra` source at the release tag;
+* keeps a class's member list and any `#### member signature` blocks (emitted
+  since v0.7.4 for multi-line member docs and fenced examples) attached to the
+  class rather than treating the blocks as docs for the next definition;
 * writes one page per module to `<docs-dir>/<slug>.md` (classes go to
   `<classes-dir>/<slug>.md`) with YAML frontmatter
   (`title`, `description`, `editUrl` pointing at the `.pra` source in
@@ -112,7 +115,9 @@ def reorder_definitions(lines: list[str], intro_paragraphs: int) -> list[str]:
     paragraphs before each heading are moved after it; the paragraphs that form
     the module's `//!` documentation (the first `intro_paragraphs` paragraphs)
     stay at the top. Classes also carry a member list after their heading, which
-    is kept attached to the class.
+    is kept attached to the class. When a member's docs span lines or contain a
+    fenced example, `prima doc` moves them into a `#### member signature` block
+    after the list (since v0.7.4); those blocks stay part of the class too.
     """
     headings = heading_positions(lines)
     if not headings or intro_paragraphs < 0:
@@ -128,11 +133,16 @@ def reorder_definitions(lines: list[str], intro_paragraphs: int) -> list[str]:
         # heading-first (no docs to move). Leave the body alone in both cases.
         return lines
 
-    member_ranges: dict[int, tuple[int, int]] = {}
+    # A class owns its member list and the `#### signature` blocks that follow it
+    # (block docs are used when a member has a multi-line comment or an example).
+    # The stdlib emits classes last in a module, so the tail runs to the next
+    # `##` heading (or EOF); see test_class_tail_keeps_following_content.
+    class_tails: dict[int, tuple[int, int]] = {}
     for heading in headings:
         following = next((block for block in blocks(lines) if block[0] >= heading + 1), None)
         if following and lines[following[0]].startswith(MEMBER_PREFIXES):
-            member_ranges[heading] = following
+            end = next((later for later in headings if later > heading), len(lines))
+            class_tails[heading] = (following[0], end)
 
     out: list[str] = []
 
@@ -150,12 +160,13 @@ def reorder_definitions(lines: list[str], intro_paragraphs: int) -> list[str]:
             docs = lines[doc1_start:heading]
         else:
             previous = headings[index - 1]
-            start = member_ranges[previous][1] if previous in member_ranges else previous + 1
+            start = class_tails[previous][1] if previous in class_tails else previous + 1
             docs = lines[start:heading]
         emit(lines[heading : heading + 1])
         emit(docs)
-        if heading in member_ranges:
-            emit(lines[member_ranges[heading][0] : member_ranges[heading][1]])
+        if heading in class_tails:
+            start, end = class_tails[heading]
+            emit(lines[start:end])
     return out
 
 

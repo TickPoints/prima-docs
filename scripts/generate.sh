@@ -19,6 +19,7 @@
 #   MODULES_PATH   default crates/prima-stdlib/src/modules
 #   SOURCES_DIR    optional local `modules/` directory for the doc-boundary lookup
 #                  (otherwise the `.pra` files are fetched from the release tag)
+#   SPEC_VERSION   optional language-spec stamp; skips the GitHub lookup
 set -euo pipefail
 
 REPO="${REPO:-TickPoints/prima-language}"
@@ -101,11 +102,16 @@ fi
 echo "stamping docs as $STAMP"
 
 # Best-effort: read the language spec version at the release so the landing page
-# never advertises a stale spec. Failure only drops the label.
+# never advertises a stale spec. Failure only drops the label. `SPEC_VERSION`
+# overrides the lookup (useful offline, e.g. when rendering from a local source
+# checkout).
 SPEC_REF="${VERSION:-main}"
-SPEC_VERSION="$(curl -fsSL --max-time 15 \
-  "https://raw.githubusercontent.com/$REPO/$SPEC_REF/docs/SPECIFICATIONS-zh_CN.md" 2>/dev/null \
-  | head -n1 | grep -oE 'v[0-9]+(\.[0-9]+)+' | head -n1 || true)"
+SPEC_VERSION="${SPEC_VERSION:-}"
+if [[ -z "$SPEC_VERSION" ]]; then
+  SPEC_VERSION="$(curl -fsSL --max-time 15 \
+    "https://raw.githubusercontent.com/$REPO/$SPEC_REF/docs/SPECIFICATIONS-zh_CN.md" 2>/dev/null \
+    | head -n1 | grep -oE 'v[0-9]+(\.[0-9]+)+' | head -n1 || true)"
+fi
 if [[ -n "$SPEC_VERSION" ]]; then
   echo "language spec: $SPEC_VERSION"
 fi
