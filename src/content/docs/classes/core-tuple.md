@@ -1,7 +1,7 @@
 ---
 title: "core::tuple"
 description: "The Tuple type and its method set (spec §4.4/§18.1)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/tuple.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/tuple.pra"
 ---
 The `Tuple` type and its method set (spec §4.4/§18.1).
 

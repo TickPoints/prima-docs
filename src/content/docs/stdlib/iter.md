@@ -1,7 +1,7 @@
 ---
 title: "iter"
 description: "Array-processing helpers (chunks, windows, flattening, deduplication, rotations, search, permutations, combinations). Pure Prima; no Rust implementation."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/iter.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/iter.pra"
 ---
 `iter`: array-processing helpers (chunks, windows, flattening, deduplication, rotations,
 search, permutations, combinations). Pure Prima; no Rust implementation.

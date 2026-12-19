@@ -1,7 +1,7 @@
 ---
 title: "io"
 description: "File and data-format helpers (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/io.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/io.pra"
 ---
 `io`: file and data-format helpers (spec §18.4).
 

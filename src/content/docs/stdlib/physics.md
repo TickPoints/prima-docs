@@ -1,7 +1,7 @@
 ---
 title: "physics"
 description: "CODATA 2022 constants, elementary physics formulas, and Vector3 (spec §7.3 / §18.6)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/physics.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/physics.pra"
 ---
 `physics`: CODATA 2022 constants, elementary physics formulas, and `Vector3` (spec §7.3 / §18.6).
 

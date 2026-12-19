@@ -1,7 +1,7 @@
 ---
 title: "core::array"
 description: "The Array type and its method set (spec §11.3)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/array.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/array.pra"
 ---
 The `Array` type and its method set (spec §11.3).
 

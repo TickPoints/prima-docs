@@ -1,7 +1,7 @@
 ---
 title: "sys::fs"
 description: "Filesystem metadata and directory traversal (spec §18.6)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/sys_fs.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/sys_fs.pra"
 ---
 `sys::fs`: filesystem metadata and directory traversal (spec §18.6).
 

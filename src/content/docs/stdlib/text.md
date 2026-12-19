@@ -1,7 +1,7 @@
 ---
 title: "text"
 description: "Small text utilities (wrapping, truncation, indentation, slugs, edit distance, palindromes, whitespace normalization). Pure Prima; all operations count Unicode scalar values, not bytes, and never…"
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/text.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/text.pra"
 ---
 `text`: small text utilities (wrapping, truncation, indentation, slugs, edit distance,
 palindromes, whitespace normalization). Pure Prima; all operations count Unicode scalar values,

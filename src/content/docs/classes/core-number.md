@@ -1,7 +1,7 @@
 ---
 title: "core::number"
 description: "The Number type and its method set (spec §9/§18.1)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/number.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/number.pra"
 ---
 The `Number` type and its method set (spec §9/§18.1).
 

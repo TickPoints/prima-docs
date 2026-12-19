@@ -1,7 +1,7 @@
 ---
 title: "core::set"
 description: "The Set type and its method set (spec §11.6)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/set.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/set.pra"
 ---
 The `Set` type and its method set (spec §11.6).
 

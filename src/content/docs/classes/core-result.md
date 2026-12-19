@@ -1,7 +1,7 @@
 ---
 title: "core::result"
 description: "The Result type and its method set (spec §16.1/§16.3/§18.1)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/result.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/result.pra"
 ---
 The `Result` type and its method set (spec §16.1/§16.3/§18.1).
 

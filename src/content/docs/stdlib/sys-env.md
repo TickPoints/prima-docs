@@ -1,7 +1,7 @@
 ---
 title: "sys::env"
 description: "Process environment access (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/sys_env.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/sys_env.pra"
 ---
 `sys::env`: process environment access (spec §18.4).
 

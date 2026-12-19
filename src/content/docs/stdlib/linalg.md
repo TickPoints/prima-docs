@@ -1,7 +1,7 @@
 ---
 title: "linalg"
 description: "Dense matrix operations (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/linalg.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/linalg.pra"
 ---
 `linalg`: dense matrix operations (spec §18.4).
 

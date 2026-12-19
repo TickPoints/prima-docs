@@ -1,7 +1,7 @@
 ---
 title: "core::option"
 description: "The Option type and its method set (spec §16.3/§18.1)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/option.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/option.pra"
 ---
 The `Option` type and its method set (spec §16.3/§18.1).
 

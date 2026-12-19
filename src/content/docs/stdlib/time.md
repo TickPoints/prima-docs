@@ -1,7 +1,7 @@
 ---
 title: "time"
 description: "Wall-clock time and durations (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/time.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/time.pra"
 ---
 `time`: wall-clock time and durations (spec §18.4).
 

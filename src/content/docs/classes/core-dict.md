@@ -1,7 +1,7 @@
 ---
 title: "core::dict"
 description: "The Dict type and its method set (spec §11.6)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/dict.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/dict.pra"
 ---
 The `Dict` type and its method set (spec §11.6).
 

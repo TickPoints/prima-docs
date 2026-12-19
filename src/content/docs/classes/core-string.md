@@ -1,7 +1,7 @@
 ---
 title: "core::string"
 description: "The String type and its method set (spec §18.1)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/string.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/string.pra"
 ---
 The `String` type and its method set (spec §18.1).
 

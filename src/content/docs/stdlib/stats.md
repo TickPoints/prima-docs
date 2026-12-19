@@ -1,7 +1,7 @@
 ---
 title: "stats"
 description: "Descriptive statistics and probability distributions (spec §18.4)."
-editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.4/crates/prima-stdlib/src/modules/stats.pra"
+editUrl: "https://github.com/TickPoints/prima-language/blob/v0.7.6/crates/prima-stdlib/src/modules/stats.pra"
 ---
 `stats`: descriptive statistics and probability distributions (spec §18.4).
 
